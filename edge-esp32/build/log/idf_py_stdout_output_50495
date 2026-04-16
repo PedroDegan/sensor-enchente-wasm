@@ -1,0 +1,1235 @@
+Command: /home/pedrod/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/pedrod/esp/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/pedrod/projects/UFABC/IC/IC-wasm-IoT/edge-esp32/build/wamr-simple.elf /home/pedrod/projects/UFABC/IC/IC-wasm-IoT/edge-esp32/build/bootloader/bootloader.elf -m '/home/pedrod/.espressif/python_env/idf5.5_py3.12_env/bin/python' '/home/pedrod/esp/esp-idf/tools/idf.py'
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Feb 26 2026 16:25:38[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v1.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (36) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (63) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=25d5ch (154972) map[0m
+[0;32mI (140) esp_image: segment 1: paddr=00035d84 vaddr=3ffb0000 size=0674ch ( 26444) load[0m
+[0;32mI (150) esp_image: segment 2: paddr=0003c4d8 vaddr=40080000 size=03b40h ( 15168) load[0m
+[0;32mI (156) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=d694ch (878924) map[0m
+[0;32mI (457) esp_image: segment 4: paddr=00116974 vaddr=40083b40 size=14c74h ( 85108) load[0m
+[0;32mI (490) esp_image: segment 5: paddr=0012b5f0 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (503) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (503) boot: Disabling RNG early entropy source...[0m
+[0;32mI (514) cpu_start: Multicore app[0m
+[0;32mI (522) cpu_start: Pro cpu start user code[0m
+[0;32mI (522) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (522) app_init: Application information:[0m
+[0;32mI (522) app_init: Project name:     wamr-simple[0m
+[0;32mI (526) app_init: App version:      c1107ed-dirty[0m
+[0;32mI (531) app_init: Compile time:     Mar  4 2026 21:34:59[0m
+[0;32mI (536) app_init: ELF file SHA256:  fef7af2fa...[0m
+[0;32mI (540) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (544) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (548) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (552) efuse_init: Chip rev:         v1.1[0m
+[0;32mI (556) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (562) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (567) heap_init: At 3FFBBA38 len 000245C8 (145 KiB): DRAM[0m
+[0;32mI (572) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (578) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (583) heap_init: At 400987B4 len 0000784C (30 KiB): IRAM[0m
+[0;32mI (590) spi_flash: detected chip: generic[0m
+[0;32mI (592) spi_flash: flash io: dio[0m
+[0;33mW (595) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (609) main_task: Started on CPU0[0m
+[0;32mI (619) main_task: Calling app_main()[0m
+[0;32mI (649) wifi:wifi driver task: 3ffc455c, prio:23, stack:6656, core=0[0m
+[0;32mI (659) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (659) wifi:wifi certification version: v7.0[0m
+[0;32mI (659) wifi:config NVS flash: enabled[0m
+[0;32mI (659) wifi:config nano formatting: disabled[0m
+[0;32mI (669) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (669) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (679) wifi:Init management short buffer num: 32[0m
+[0;32mI (679) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (679) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (689) wifi:Init static rx buffer num: 10[0m
+[0;32mI (689) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (699) wifi_init: rx ba win: 6[0m
+[0;32mI (699) wifi_init: accept mbox: 6[0m
+[0;32mI (699) wifi_init: tcpip mbox: 32[0m
+[0;32mI (699) wifi_init: udp mbox: 6[0m
+[0;32mI (709) wifi_init: tcp mbox: 6[0m
+[0;32mI (709) wifi_init: tcp tx win: 5760[0m
+[0;32mI (709) wifi_init: tcp rx win: 5760[0m
+[0;32mI (719) wifi_init: tcp mss: 1440[0m
+[0;32mI (719) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (719) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (729) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (769) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (849) wifi:mode : sta (80:64:6f:e8:6c:80)[0m
+[0;32mI (849) wifi:enable tsf[0m
+[0;32mI (3269) WIFI: Tentando conectar...[0m
+[0;32mI (3849) mdns_mem: mDNS task will be created from internal RAM[0m
+[0;32mI (3849) mDNS: Buscando IP do broker: raspberrypi.local[0m
+[0;32mI (5689) WIFI: Tentando conectar...[0m
+[0;33mW (5949) mDNS: Ainda buscando...[0m
+[0;32mI (8099) WIFI: Tentando conectar...[0m
+[0;33mW (9049) mDNS: Ainda buscando...[0m
+[0;32mI (10519) WIFI: Tentando conectar...[0m
+[0;33mW (12149) mDNS: Ainda buscando...[0m
+[0;32mI (12939) WIFI: Tentando conectar...[0m
+[0;33mW (15249) mDNS: Ainda buscando...[0m
+[0;33mW (15349) WIFI: Falha na rede principal. Tentando backup...[0m
+[0;33mW (15349) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (15399) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (15399) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (15409) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (15419) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (15429) wifi:<ba-add>idx:0 (ifx:0, 48:4b:d4:a0:09:80), tid:5, ssn:0, winSize:64[0m
+[0;32mI (15459) wifi:connected with Preguica, aid = 4, channel 6, BW20, bssid = 48:4b:d4:a0:09:80[0m
+[0;32mI (15459) wifi:security: WPA2-PSK, phy: bgn, rssi: -62[0m
+[0;32mI (15469) wifi:pm start, type: 1[0m
+
+[0;32mI (15469) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (15489) wifi:<ba-add>idx:1 (ifx:0, 48:4b:d4:a0:09:80), tid:6, ssn:0, winSize:64[0m
+[0;32mI (15559) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (16499) esp_netif_handlers: sta ip: 192.168.0.66, mask: 255.255.255.0, gw: 192.168.0.1[0m
+[0;32mI (16499) WIFI: Conectado com sucesso![0m
+[0;32mI (17369) mDNS: Broker encontrado em: mqtt://192.168.0.122[0m
+[0;32mI (17379) wifi:<ba-del>idx:0, tid:5[0m
+[0;32mI (17389) wifi:<ba-add>idx:0 (ifx:0, 48:4b:d4:a0:09:80), tid:0, ssn:0, winSize:64[0m
+[0;32mI (17429) MQTT: Inscrito no tópico de configuração[0m
+[0;32mI (19399) WASM_LOG: Iniciando Sistema de Irrigacao WASM...[0m
+[0;32mI (19409) main_task: Returned from app_main()[0m
+[0;32mI (19569) SENSOR_RAW: Valor Bruto Lido: 2672[0m
+[0;32mI (19569) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (19569) WASM_LOG: Status: [--------------------][0m
+[0;32mI (19569) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (22579) WASM_LOG: Rega finalizada.[0m
+[0;32mI (25739) SENSOR_RAW: Valor Bruto Lido: 2673[0m
+[0;32mI (25739) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (25739) WASM_LOG: Status: [--------------------][0m
+[0;32mI (25739) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (28749) WASM_LOG: Rega finalizada.[0m
+[0;32mI (31909) SENSOR_RAW: Valor Bruto Lido: 2670[0m
+[0;32mI (31909) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (31909) WASM_LOG: Status: [--------------------][0m
+[0;32mI (31909) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (34919) WASM_LOG: Rega finalizada.[0m
+[0;32mI (38079) SENSOR_RAW: Valor Bruto Lido: 2674[0m
+[0;32mI (38079) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (38079) WASM_LOG: Status: [--------------------][0m
+[0;32mI (38079) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (41089) WASM_LOG: Rega finalizada.[0m
+[0;32mI (44249) SENSOR_RAW: Valor Bruto Lido: 2672[0m
+[0;32mI (44249) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (44249) WASM_LOG: Status: [--------------------][0m
+[0;32mI (44249) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (47259) WASM_LOG: Rega finalizada.[0m
+[0;32mI (50419) SENSOR_RAW: Valor Bruto Lido: 1623[0m
+[0;32mI (50419) WASM_VAL: Umidade do Solo = [66%][0m
+[0;32mI (50419) WASM_LOG: Status: [#############-------][0m
+[0;32mI (50419) WASM_LOG: Status: Solo OK.[0m
+[0;32mI (53589) SENSOR_RAW: Valor Bruto Lido: 1990[0m
+[0;32mI (53589) WASM_VAL: Umidade do Solo = [41%][0m
+[0;32mI (53589) WASM_LOG: Status: [########------------][0m
+[0;32mI (53589) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (56599) WASM_LOG: Rega finalizada.[0m
+[0;32mI (59759) SENSOR_RAW: Valor Bruto Lido: 2670[0m
+[0;32mI (59759) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (59759) WASM_LOG: Status: [--------------------][0m
+[0;32mI (59759) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (62769) WASM_LOG: Rega finalizada.[0m
+[0;32mI (65929) SENSOR_RAW: Valor Bruto Lido: 2671[0m
+[0;32mI (65929) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (65929) WASM_LOG: Status: [--------------------][0m
+[0;32mI (65929) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (68939) WASM_LOG: Rega finalizada.[0m
+[0;32mI (72099) SENSOR_RAW: Valor Bruto Lido: 1553[0m
+[0;32mI (72099) WASM_VAL: Umidade do Solo = [70%][0m
+[0;32mI (72099) WASM_LOG: Status: [##############------][0m
+[0;32mI (72099) WASM_LOG: Status: Solo OK.[0m
+[0;32mI (75269) SENSOR_RAW: Valor Bruto Lido: 1559[0m
+[0;32mI (75269) WASM_VAL: Umidade do Solo = [70%][0m
+[0;32mI (75269) WASM_LOG: Status: [##############------][0m
+[0;32mI (75269) WASM_LOG: Status: Solo OK.[0m
+[0;32mI (78439) SENSOR_RAW: Valor Bruto Lido: 2266[0m
+[0;32mI (78439) WASM_VAL: Umidade do Solo = [23%][0m
+[0;32mI (78439) WASM_LOG: Status: [####----------------][0m
+[0;32mI (78439) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (81439) WASM_LOG: Rega finalizada.[0m
+[0;32mI (84599) SENSOR_RAW: Valor Bruto Lido: 2683[0m
+[0;32mI (84599) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (84599) WASM_LOG: Status: [--------------------][0m
+[0;32mI (84599) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (87609) WASM_LOG: Rega finalizada.[0m
+[0;32mI (90769) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (90769) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (90769) WASM_LOG: Status: [--------------------][0m
+[0;32mI (90769) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (93779) WASM_LOG: Rega finalizada.[0m
+[0;32mI (96939) SENSOR_RAW: Valor Bruto Lido: 2693[0m
+[0;32mI (96939) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (96939) WASM_LOG: Status: [--------------------][0m
+[0;32mI (96939) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (99949) WASM_LOG: Rega finalizada.[0m
+[0;32mI (103109) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (103109) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (103109) WASM_LOG: Status: [--------------------][0m
+[0;32mI (103109) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (106119) WASM_LOG: Rega finalizada.[0m
+[0;32mI (109279) SENSOR_RAW: Valor Bruto Lido: 2684[0m
+[0;32mI (109279) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (109279) WASM_LOG: Status: [--------------------][0m
+[0;32mI (109279) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (112289) WASM_LOG: Rega finalizada.[0m
+[0;32mI (115449) SENSOR_RAW: Valor Bruto Lido: 2692[0m
+[0;32mI (115449) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (115449) WASM_LOG: Status: [--------------------][0m
+[0;32mI (115449) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (118459) WASM_LOG: Rega finalizada.[0m
+[0;32mI (121619) SENSOR_RAW: Valor Bruto Lido: 2685[0m
+[0;32mI (121619) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (121619) WASM_LOG: Status: [--------------------][0m
+[0;32mI (121619) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (124629) WASM_LOG: Rega finalizada.[0m
+[0;32mI (127789) SENSOR_RAW: Valor Bruto Lido: 2694[0m
+[0;32mI (127789) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (127789) WASM_LOG: Status: [--------------------][0m
+[0;32mI (127789) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (130799) WASM_LOG: Rega finalizada.[0m
+[0;32mI (133959) SENSOR_RAW: Valor Bruto Lido: 2690[0m
+[0;32mI (133959) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (133959) WASM_LOG: Status: [--------------------][0m
+[0;32mI (133959) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (136969) WASM_LOG: Rega finalizada.[0m
+[0;32mI (140129) SENSOR_RAW: Valor Bruto Lido: 2692[0m
+[0;32mI (140129) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (140129) WASM_LOG: Status: [--------------------][0m
+[0;32mI (140129) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (143139) WASM_LOG: Rega finalizada.[0m
+[0;32mI (146299) SENSOR_RAW: Valor Bruto Lido: 2691[0m
+[0;32mI (146299) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (146299) WASM_LOG: Status: [--------------------][0m
+[0;32mI (146299) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (149309) WASM_LOG: Rega finalizada.[0m
+[0;32mI (152469) SENSOR_RAW: Valor Bruto Lido: 2690[0m
+[0;32mI (152469) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (152469) WASM_LOG: Status: [--------------------][0m
+[0;32mI (152469) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (155479) WASM_LOG: Rega finalizada.[0m
+[0;32mI (158639) SENSOR_RAW: Valor Bruto Lido: 2691[0m
+[0;32mI (158639) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (158639) WASM_LOG: Status: [--------------------][0m
+[0;32mI (158639) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (161649) WASM_LOG: Rega finalizada.[0m
+[0;32mI (164809) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (164809) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (164809) WASM_LOG: Status: [--------------------][0m
+[0;32mI (164809) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (167819) WASM_LOG: Rega finalizada.[0m
+[0;32mI (170979) SENSOR_RAW: Valor Bruto Lido: 2693[0m
+[0;32mI (170979) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (170979) WASM_LOG: Status: [--------------------][0m
+[0;32mI (170979) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (173989) WASM_LOG: Rega finalizada.[0m
+[0;32mI (177149) SENSOR_RAW: Valor Bruto Lido: 2684[0m
+[0;32mI (177149) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (177149) WASM_LOG: Status: [--------------------][0m
+[0;32mI (177149) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (180159) WASM_LOG: Rega finalizada.[0m
+[0;32mI (183319) SENSOR_RAW: Valor Bruto Lido: 2699[0m
+[0;32mI (183319) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (183319) WASM_LOG: Status: [--------------------][0m
+[0;32mI (183319) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (186329) WASM_LOG: Rega finalizada.[0m
+[0;32mI (189489) SENSOR_RAW: Valor Bruto Lido: 2692[0m
+[0;32mI (189489) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (189489) WASM_LOG: Status: [--------------------][0m
+[0;32mI (189489) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (192499) WASM_LOG: Rega finalizada.[0m
+[0;32mI (195659) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (195659) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (195659) WASM_LOG: Status: [--------------------][0m
+[0;32mI (195659) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (198669) WASM_LOG: Rega finalizada.[0m
+[0;32mI (201829) SENSOR_RAW: Valor Bruto Lido: 2690[0m
+[0;32mI (201829) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (201829) WASM_LOG: Status: [--------------------][0m
+[0;32mI (201829) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (204839) WASM_LOG: Rega finalizada.[0m
+[0;32mI (207999) SENSOR_RAW: Valor Bruto Lido: 2686[0m
+[0;32mI (207999) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (207999) WASM_LOG: Status: [--------------------][0m
+[0;32mI (207999) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (211009) WASM_LOG: Rega finalizada.[0m
+[0;32mI (214169) SENSOR_RAW: Valor Bruto Lido: 2687[0m
+[0;32mI (214169) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (214169) WASM_LOG: Status: [--------------------][0m
+[0;32mI (214169) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (217179) WASM_LOG: Rega finalizada.[0m
+[0;32mI (220339) SENSOR_RAW: Valor Bruto Lido: 2691[0m
+[0;32mI (220339) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (220339) WASM_LOG: Status: [--------------------][0m
+[0;32mI (220339) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (223349) WASM_LOG: Rega finalizada.[0m
+[0;32mI (226509) SENSOR_RAW: Valor Bruto Lido: 2687[0m
+[0;32mI (226509) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (226509) WASM_LOG: Status: [--------------------][0m
+[0;32mI (226509) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (229519) WASM_LOG: Rega finalizada.[0m
+[0;32mI (232679) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (232679) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (232679) WASM_LOG: Status: [--------------------][0m
+[0;32mI (232679) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (235689) WASM_LOG: Rega finalizada.[0m
+[0;32mI (238849) SENSOR_RAW: Valor Bruto Lido: 2697[0m
+[0;32mI (238849) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (238849) WASM_LOG: Status: [--------------------][0m
+[0;32mI (238849) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (241859) WASM_LOG: Rega finalizada.[0m
+[0;32mI (245019) SENSOR_RAW: Valor Bruto Lido: 2692[0m
+[0;32mI (245019) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (245019) WASM_LOG: Status: [--------------------][0m
+[0;32mI (245019) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (248029) WASM_LOG: Rega finalizada.[0m
+[0;32mI (251189) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (251189) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (251189) WASM_LOG: Status: [--------------------][0m
+[0;32mI (251189) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (254199) WASM_LOG: Rega finalizada.[0m
+[0;32mI (257359) SENSOR_RAW: Valor Bruto Lido: 2687[0m
+[0;32mI (257359) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (257359) WASM_LOG: Status: [--------------------][0m
+[0;32mI (257359) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (260369) WASM_LOG: Rega finalizada.[0m
+[0;32mI (263529) SENSOR_RAW: Valor Bruto Lido: 2692[0m
+[0;32mI (263529) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (263529) WASM_LOG: Status: [--------------------][0m
+[0;32mI (263529) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (266539) WASM_LOG: Rega finalizada.[0m
+[0;32mI (269699) SENSOR_RAW: Valor Bruto Lido: 2693[0m
+[0;32mI (269699) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (269699) WASM_LOG: Status: [--------------------][0m
+[0;32mI (269699) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (272709) WASM_LOG: Rega finalizada.[0m
+[0;32mI (275869) SENSOR_RAW: Valor Bruto Lido: 2694[0m
+[0;32mI (275869) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (275869) WASM_LOG: Status: [--------------------][0m
+[0;32mI (275869) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (278879) WASM_LOG: Rega finalizada.[0m
+[0;32mI (282039) SENSOR_RAW: Valor Bruto Lido: 2685[0m
+[0;32mI (282039) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (282039) WASM_LOG: Status: [--------------------][0m
+[0;32mI (282039) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (285049) WASM_LOG: Rega finalizada.[0m
+[0;32mI (288209) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (288209) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (288209) WASM_LOG: Status: [--------------------][0m
+[0;32mI (288209) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (291219) WASM_LOG: Rega finalizada.[0m
+[0;32mI (294379) SENSOR_RAW: Valor Bruto Lido: 2690[0m
+[0;32mI (294379) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (294379) WASM_LOG: Status: [--------------------][0m
+[0;32mI (294379) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (297389) WASM_LOG: Rega finalizada.[0m
+[0;32mI (300549) SENSOR_RAW: Valor Bruto Lido: 2691[0m
+[0;32mI (300549) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (300549) WASM_LOG: Status: [--------------------][0m
+[0;32mI (300549) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (303559) WASM_LOG: Rega finalizada.[0m
+[0;32mI (306719) SENSOR_RAW: Valor Bruto Lido: 2687[0m
+[0;32mI (306719) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (306719) WASM_LOG: Status: [--------------------][0m
+[0;32mI (306719) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (309729) WASM_LOG: Rega finalizada.[0m
+[0;32mI (312889) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (312889) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (312889) WASM_LOG: Status: [--------------------][0m
+[0;32mI (312889) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (315899) WASM_LOG: Rega finalizada.[0m
+[0;32mI (319059) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (319059) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (319059) WASM_LOG: Status: [--------------------][0m
+[0;32mI (319059) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (322069) WASM_LOG: Rega finalizada.[0m
+[0;32mI (325229) SENSOR_RAW: Valor Bruto Lido: 2693[0m
+[0;32mI (325229) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (325229) WASM_LOG: Status: [--------------------][0m
+[0;32mI (325229) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (328239) WASM_LOG: Rega finalizada.[0m
+[0;32mI (331399) SENSOR_RAW: Valor Bruto Lido: 2685[0m
+[0;32mI (331399) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (331399) WASM_LOG: Status: [--------------------][0m
+[0;32mI (331399) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (334409) WASM_LOG: Rega finalizada.[0m
+[0;32mI (337569) SENSOR_RAW: Valor Bruto Lido: 2690[0m
+[0;32mI (337569) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (337569) WASM_LOG: Status: [--------------------][0m
+[0;32mI (337569) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (340579) WASM_LOG: Rega finalizada.[0m
+[0;32mI (343739) SENSOR_RAW: Valor Bruto Lido: 2687[0m
+[0;32mI (343739) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (343739) WASM_LOG: Status: [--------------------][0m
+[0;32mI (343739) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (346749) WASM_LOG: Rega finalizada.[0m
+[0;32mI (349909) SENSOR_RAW: Valor Bruto Lido: 2686[0m
+[0;32mI (349909) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (349909) WASM_LOG: Status: [--------------------][0m
+[0;32mI (349909) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (352919) WASM_LOG: Rega finalizada.[0m
+[0;32mI (356079) SENSOR_RAW: Valor Bruto Lido: 2686[0m
+[0;32mI (356079) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (356079) WASM_LOG: Status: [--------------------][0m
+[0;32mI (356079) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (359089) WASM_LOG: Rega finalizada.[0m
+[0;32mI (362249) SENSOR_RAW: Valor Bruto Lido: 2687[0m
+[0;32mI (362249) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (362249) WASM_LOG: Status: [--------------------][0m
+[0;32mI (362249) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (365259) WASM_LOG: Rega finalizada.[0m
+[0;32mI (368419) SENSOR_RAW: Valor Bruto Lido: 2684[0m
+[0;32mI (368419) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (368419) WASM_LOG: Status: [--------------------][0m
+[0;32mI (368419) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (371429) WASM_LOG: Rega finalizada.[0m
+[0;32mI (374589) SENSOR_RAW: Valor Bruto Lido: 2695[0m
+[0;32mI (374589) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (374589) WASM_LOG: Status: [--------------------][0m
+[0;32mI (374589) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (377599) WASM_LOG: Rega finalizada.[0m
+[0;32mI (380759) SENSOR_RAW: Valor Bruto Lido: 2693[0m
+[0;32mI (380759) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (380759) WASM_LOG: Status: [--------------------][0m
+[0;32mI (380759) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (383769) WASM_LOG: Rega finalizada.[0m
+[0;32mI (386929) SENSOR_RAW: Valor Bruto Lido: 2694[0m
+[0;32mI (386929) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (386929) WASM_LOG: Status: [--------------------][0m
+[0;32mI (386929) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (389939) WASM_LOG: Rega finalizada.[0m
+[0;32mI (393099) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (393099) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (393099) WASM_LOG: Status: [--------------------][0m
+[0;32mI (393099) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (396109) WASM_LOG: Rega finalizada.[0m
+[0;32mI (399269) SENSOR_RAW: Valor Bruto Lido: 2687[0m
+[0;32mI (399269) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (399269) WASM_LOG: Status: [--------------------][0m
+[0;32mI (399269) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (402279) WASM_LOG: Rega finalizada.[0m
+[0;32mI (405439) SENSOR_RAW: Valor Bruto Lido: 2696[0m
+[0;32mI (405439) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (405439) WASM_LOG: Status: [--------------------][0m
+[0;32mI (405439) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (408449) WASM_LOG: Rega finalizada.[0m
+[0;32mI (411609) SENSOR_RAW: Valor Bruto Lido: 2692[0m
+[0;32mI (411609) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (411609) WASM_LOG: Status: [--------------------][0m
+[0;32mI (411609) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (414619) WASM_LOG: Rega finalizada.[0m
+[0;32mI (417779) SENSOR_RAW: Valor Bruto Lido: 2693[0m
+[0;32mI (417779) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (417779) WASM_LOG: Status: [--------------------][0m
+[0;32mI (417779) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (420789) WASM_LOG: Rega finalizada.[0m
+[0;32mI (423949) SENSOR_RAW: Valor Bruto Lido: 2691[0m
+[0;32mI (423949) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (423949) WASM_LOG: Status: [--------------------][0m
+[0;32mI (423949) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (426959) WASM_LOG: Rega finalizada.[0m
+[0;32mI (430119) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (430119) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (430119) WASM_LOG: Status: [--------------------][0m
+[0;32mI (430119) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (433129) WASM_LOG: Rega finalizada.[0m
+[0;32mI (436289) SENSOR_RAW: Valor Bruto Lido: 2690[0m
+[0;32mI (436289) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (436289) WASM_LOG: Status: [--------------------][0m
+[0;32mI (436289) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (439299) WASM_LOG: Rega finalizada.[0m
+[0;32mI (442459) SENSOR_RAW: Valor Bruto Lido: 2690[0m
+[0;32mI (442459) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (442459) WASM_LOG: Status: [--------------------][0m
+[0;32mI (442459) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (445469) WASM_LOG: Rega finalizada.[0m
+[0;32mI (448629) SENSOR_RAW: Valor Bruto Lido: 2694[0m
+[0;32mI (448629) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (448629) WASM_LOG: Status: [--------------------][0m
+[0;32mI (448629) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (451639) WASM_LOG: Rega finalizada.[0m
+[0;32mI (454799) SENSOR_RAW: Valor Bruto Lido: 2678[0m
+[0;32mI (454799) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (454799) WASM_LOG: Status: [--------------------][0m
+[0;32mI (454799) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (457799) WASM_LOG: Rega finalizada.[0m
+[0;32mI (460959) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (460959) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (460959) WASM_LOG: Status: [--------------------][0m
+[0;32mI (460959) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (463969) WASM_LOG: Rega finalizada.[0m
+[0;32mI (467129) SENSOR_RAW: Valor Bruto Lido: 2691[0m
+[0;32mI (467129) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (467129) WASM_LOG: Status: [--------------------][0m
+[0;32mI (467129) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (470139) WASM_LOG: Rega finalizada.[0m
+[0;32mI (473299) SENSOR_RAW: Valor Bruto Lido: 2691[0m
+[0;32mI (473299) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (473299) WASM_LOG: Status: [--------------------][0m
+[0;32mI (473299) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (476309) WASM_LOG: Rega finalizada.[0m
+[0;32mI (479469) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (479469) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (479469) WASM_LOG: Status: [--------------------][0m
+[0;32mI (479469) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (482479) WASM_LOG: Rega finalizada.[0m
+[0;32mI (485639) SENSOR_RAW: Valor Bruto Lido: 2683[0m
+[0;32mI (485639) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (485639) WASM_LOG: Status: [--------------------][0m
+[0;32mI (485639) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (488649) WASM_LOG: Rega finalizada.[0m
+[0;32mI (491809) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (491809) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (491809) WASM_LOG: Status: [--------------------][0m
+[0;32mI (491809) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (494819) WASM_LOG: Rega finalizada.[0m
+[0;32mI (497979) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (497979) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (497979) WASM_LOG: Status: [--------------------][0m
+[0;32mI (497979) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (500989) WASM_LOG: Rega finalizada.[0m
+[0;32mI (504149) SENSOR_RAW: Valor Bruto Lido: 2690[0m
+[0;32mI (504149) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (504149) WASM_LOG: Status: [--------------------][0m
+[0;32mI (504149) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (507159) WASM_LOG: Rega finalizada.[0m
+[0;32mI (510319) SENSOR_RAW: Valor Bruto Lido: 2665[0m
+[0;32mI (510319) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (510319) WASM_LOG: Status: [--------------------][0m
+[0;32mI (510319) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (513329) WASM_LOG: Rega finalizada.[0m
+[0;32mI (516489) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (516489) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (516489) WASM_LOG: Status: [--------------------][0m
+[0;32mI (516489) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (519499) WASM_LOG: Rega finalizada.[0m
+[0;32mI (522659) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (522659) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (522659) WASM_LOG: Status: [--------------------][0m
+[0;32mI (522659) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (525669) WASM_LOG: Rega finalizada.[0m
+[0;32mI (528829) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (528829) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (528829) WASM_LOG: Status: [--------------------][0m
+[0;32mI (528829) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (531839) WASM_LOG: Rega finalizada.[0m
+[0;32mI (534999) SENSOR_RAW: Valor Bruto Lido: 2692[0m
+[0;32mI (534999) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (534999) WASM_LOG: Status: [--------------------][0m
+[0;32mI (534999) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (538009) WASM_LOG: Rega finalizada.[0m
+[0;32mI (541169) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (541169) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (541169) WASM_LOG: Status: [--------------------][0m
+[0;32mI (541169) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (544179) WASM_LOG: Rega finalizada.[0m
+[0;32mI (547339) SENSOR_RAW: Valor Bruto Lido: 2693[0m
+[0;32mI (547339) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (547339) WASM_LOG: Status: [--------------------][0m
+[0;32mI (547339) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (550349) WASM_LOG: Rega finalizada.[0m
+[0;32mI (553509) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (553509) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (553509) WASM_LOG: Status: [--------------------][0m
+[0;32mI (553509) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (556519) WASM_LOG: Rega finalizada.[0m
+[0;32mI (559679) SENSOR_RAW: Valor Bruto Lido: 2685[0m
+[0;32mI (559679) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (559679) WASM_LOG: Status: [--------------------][0m
+[0;32mI (559679) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (562689) WASM_LOG: Rega finalizada.[0m
+[0;32mI (565849) SENSOR_RAW: Valor Bruto Lido: 2694[0m
+[0;32mI (565849) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (565849) WASM_LOG: Status: [--------------------][0m
+[0;32mI (565849) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (568859) WASM_LOG: Rega finalizada.[0m
+[0;32mI (572019) SENSOR_RAW: Valor Bruto Lido: 2687[0m
+[0;32mI (572019) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (572019) WASM_LOG: Status: [--------------------][0m
+[0;32mI (572019) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (575029) WASM_LOG: Rega finalizada.[0m
+[0;32mI (578189) SENSOR_RAW: Valor Bruto Lido: 2694[0m
+[0;32mI (578189) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (578189) WASM_LOG: Status: [--------------------][0m
+[0;32mI (578189) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (581199) WASM_LOG: Rega finalizada.[0m
+[0;32mI (584359) SENSOR_RAW: Valor Bruto Lido: 2687[0m
+[0;32mI (584359) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (584359) WASM_LOG: Status: [--------------------][0m
+[0;32mI (584359) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (587369) WASM_LOG: Rega finalizada.[0m
+[0;32mI (590529) SENSOR_RAW: Valor Bruto Lido: 2690[0m
+[0;32mI (590529) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (590529) WASM_LOG: Status: [--------------------][0m
+[0;32mI (590529) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (593539) WASM_LOG: Rega finalizada.[0m
+[0;32mI (596699) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (596699) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (596699) WASM_LOG: Status: [--------------------][0m
+[0;32mI (596699) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (599709) WASM_LOG: Rega finalizada.[0m
+[0;32mI (602869) SENSOR_RAW: Valor Bruto Lido: 2685[0m
+[0;32mI (602869) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (602869) WASM_LOG: Status: [--------------------][0m
+[0;32mI (602869) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (605879) WASM_LOG: Rega finalizada.[0m
+[0;32mI (609039) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (609039) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (609039) WASM_LOG: Status: [--------------------][0m
+[0;32mI (609039) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (612049) WASM_LOG: Rega finalizada.[0m
+[0;32mI (615209) SENSOR_RAW: Valor Bruto Lido: 2690[0m
+[0;32mI (615209) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (615209) WASM_LOG: Status: [--------------------][0m
+[0;32mI (615209) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (618219) WASM_LOG: Rega finalizada.[0m
+[0;32mI (621379) SENSOR_RAW: Valor Bruto Lido: 2693[0m
+[0;32mI (621379) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (621379) WASM_LOG: Status: [--------------------][0m
+[0;32mI (621379) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (624389) WASM_LOG: Rega finalizada.[0m
+[0;32mI (627549) SENSOR_RAW: Valor Bruto Lido: 2686[0m
+[0;32mI (627549) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (627549) WASM_LOG: Status: [--------------------][0m
+[0;32mI (627549) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (630559) WASM_LOG: Rega finalizada.[0m
+[0;32mI (633719) SENSOR_RAW: Valor Bruto Lido: 2685[0m
+[0;32mI (633719) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (633719) WASM_LOG: Status: [--------------------][0m
+[0;32mI (633719) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (636729) WASM_LOG: Rega finalizada.[0m
+[0;32mI (639889) SENSOR_RAW: Valor Bruto Lido: 2691[0m
+[0;32mI (639889) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (639889) WASM_LOG: Status: [--------------------][0m
+[0;32mI (639889) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (642899) WASM_LOG: Rega finalizada.[0m
+[0;32mI (646059) SENSOR_RAW: Valor Bruto Lido: 2692[0m
+[0;32mI (646059) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (646059) WASM_LOG: Status: [--------------------][0m
+[0;32mI (646059) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (649069) WASM_LOG: Rega finalizada.[0m
+[0;32mI (652229) SENSOR_RAW: Valor Bruto Lido: 2684[0m
+[0;32mI (652229) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (652229) WASM_LOG: Status: [--------------------][0m
+[0;32mI (652229) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (655239) WASM_LOG: Rega finalizada.[0m
+[0;32mI (658399) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (658399) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (658399) WASM_LOG: Status: [--------------------][0m
+[0;32mI (658399) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (661409) WASM_LOG: Rega finalizada.[0m
+[0;32mI (664569) SENSOR_RAW: Valor Bruto Lido: 2693[0m
+[0;32mI (664569) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (664569) WASM_LOG: Status: [--------------------][0m
+[0;32mI (664569) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (667579) WASM_LOG: Rega finalizada.[0m
+[0;32mI (670739) SENSOR_RAW: Valor Bruto Lido: 2683[0m
+[0;32mI (670739) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (670739) WASM_LOG: Status: [--------------------][0m
+[0;32mI (670739) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (673749) WASM_LOG: Rega finalizada.[0m
+[0;32mI (676909) SENSOR_RAW: Valor Bruto Lido: 2686[0m
+[0;32mI (676909) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (676909) WASM_LOG: Status: [--------------------][0m
+[0;32mI (676909) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (679919) WASM_LOG: Rega finalizada.[0m
+[0;32mI (683079) SENSOR_RAW: Valor Bruto Lido: 2696[0m
+[0;32mI (683079) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (683079) WASM_LOG: Status: [--------------------][0m
+[0;32mI (683079) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (686089) WASM_LOG: Rega finalizada.[0m
+[0;32mI (689249) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (689249) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (689249) WASM_LOG: Status: [--------------------][0m
+[0;32mI (689249) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (692259) WASM_LOG: Rega finalizada.[0m
+[0;32mI (695419) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (695419) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (695419) WASM_LOG: Status: [--------------------][0m
+[0;32mI (695419) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (698429) WASM_LOG: Rega finalizada.[0m
+[0;32mI (701589) SENSOR_RAW: Valor Bruto Lido: 2683[0m
+[0;32mI (701589) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (701589) WASM_LOG: Status: [--------------------][0m
+[0;32mI (701589) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (704599) WASM_LOG: Rega finalizada.[0m
+[0;32mI (707759) SENSOR_RAW: Valor Bruto Lido: 2687[0m
+[0;32mI (707759) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (707759) WASM_LOG: Status: [--------------------][0m
+[0;32mI (707759) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (710769) WASM_LOG: Rega finalizada.[0m
+[0;32mI (713929) SENSOR_RAW: Valor Bruto Lido: 2681[0m
+[0;32mI (713929) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (713929) WASM_LOG: Status: [--------------------][0m
+[0;32mI (713929) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (716939) WASM_LOG: Rega finalizada.[0m
+[0;32mI (720099) SENSOR_RAW: Valor Bruto Lido: 2686[0m
+[0;32mI (720099) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (720099) WASM_LOG: Status: [--------------------][0m
+[0;32mI (720099) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (723109) WASM_LOG: Rega finalizada.[0m
+[0;32mI (726269) SENSOR_RAW: Valor Bruto Lido: 2687[0m
+[0;32mI (726269) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (726269) WASM_LOG: Status: [--------------------][0m
+[0;32mI (726269) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (729279) WASM_LOG: Rega finalizada.[0m
+[0;32mI (732439) SENSOR_RAW: Valor Bruto Lido: 2689[0m
+[0;32mI (732439) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (732439) WASM_LOG: Status: [--------------------][0m
+[0;32mI (732439) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (735449) WASM_LOG: Rega finalizada.[0m
+[0;32mI (738609) SENSOR_RAW: Valor Bruto Lido: 2692[0m
+[0;32mI (738609) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (738609) WASM_LOG: Status: [--------------------][0m
+[0;32mI (738609) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (741619) WASM_LOG: Rega finalizada.[0m
+[0;32mI (744779) SENSOR_RAW: Valor Bruto Lido: 2694[0m
+[0;32mI (744779) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (744779) WASM_LOG: Status: [--------------------][0m
+[0;32mI (744779) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (747789) WASM_LOG: Rega finalizada.[0m
+[0;32mI (750949) SENSOR_RAW: Valor Bruto Lido: 2684[0m
+[0;32mI (750949) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (750949) WASM_LOG: Status: [--------------------][0m
+[0;32mI (750949) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (753959) WASM_LOG: Rega finalizada.[0m
+[0;32mI (757119) SENSOR_RAW: Valor Bruto Lido: 2686[0m
+[0;32mI (757119) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (757119) WASM_LOG: Status: [--------------------][0m
+[0;32mI (757119) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (760129) WASM_LOG: Rega finalizada.[0m
+[0;32mI (763289) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (763289) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (763289) WASM_LOG: Status: [--------------------][0m
+[0;32mI (763289) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (766299) WASM_LOG: Rega finalizada.[0m
+[0;32mI (769459) SENSOR_RAW: Valor Bruto Lido: 2683[0m
+[0;32mI (769459) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (769459) WASM_LOG: Status: [--------------------][0m
+[0;32mI (769459) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (772469) WASM_LOG: Rega finalizada.[0m
+[0;32mI (775629) SENSOR_RAW: Valor Bruto Lido: 2687[0m
+[0;32mI (775629) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (775629) WASM_LOG: Status: [--------------------][0m
+[0;32mI (775629) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (778639) WASM_LOG: Rega finalizada.[0m
+[0;32mI (781799) SENSOR_RAW: Valor Bruto Lido: 2683[0m
+[0;32mI (781799) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (781799) WASM_LOG: Status: [--------------------][0m
+[0;32mI (781799) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (784809) WASM_LOG: Rega finalizada.[0m
+[0;32mI (787969) SENSOR_RAW: Valor Bruto Lido: 2692[0m
+[0;32mI (787969) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (787969) WASM_LOG: Status: [--------------------][0m
+[0;32mI (787969) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (790979) WASM_LOG: Rega finalizada.[0m
+[0;32mI (794139) SENSOR_RAW: Valor Bruto Lido: 2681[0m
+[0;32mI (794139) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (794139) WASM_LOG: Status: [--------------------][0m
+[0;32mI (794139) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (797149) WASM_LOG: Rega finalizada.[0m
+[0;32mI (800309) SENSOR_RAW: Valor Bruto Lido: 2688[0m
+[0;32mI (800309) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (800309) WASM_LOG: Status: [--------------------][0m
+[0;32mI (800309) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (803319) WASM_LOG: Rega finalizada.[0m
+[0;32mI (806479) SENSOR_RAW: Valor Bruto Lido: 2686[0m
+[0;32mI (806479) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (806479) WASM_LOG: Status: [--------------------][0m
+[0;32mI (806479) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (809489) WASM_LOG: Rega finalizada.[0m
+[0;32mI (812649) SENSOR_RAW: Valor Bruto Lido: 2628[0m
+[0;32mI (812649) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (812649) WASM_LOG: Status: [--------------------][0m
+[0;32mI (812649) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (815659) WASM_LOG: Rega finalizada.[0m
+[0;32mI (818819) SENSOR_RAW: Valor Bruto Lido: 2378[0m
+[0;32mI (818819) WASM_VAL: Umidade do Solo = [15%][0m
+[0;32mI (818819) WASM_LOG: Status: [###-----------------][0m
+[0;32mI (818819) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (821829) WASM_LOG: Rega finalizada.[0m
+[0;32mI (824989) SENSOR_RAW: Valor Bruto Lido: 2573[0m
+[0;32mI (824989) WASM_VAL: Umidade do Solo = [2%][0m
+[0;32mI (824989) WASM_LOG: Status: [--------------------][0m
+[0;32mI (824989) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (827999) WASM_LOG: Rega finalizada.[0m
+[0;32mI (831159) SENSOR_RAW: Valor Bruto Lido: 2567[0m
+[0;32mI (831159) WASM_VAL: Umidade do Solo = [3%][0m
+[0;32mI (831159) WASM_LOG: Status: [--------------------][0m
+[0;32mI (831159) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (834169) WASM_LOG: Rega finalizada.[0m
+[0;32mI (837329) SENSOR_RAW: Valor Bruto Lido: 2551[0m
+[0;32mI (837329) WASM_VAL: Umidade do Solo = [4%][0m
+[0;32mI (837329) WASM_LOG: Status: [--------------------][0m
+[0;32mI (837329) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (840339) WASM_LOG: Rega finalizada.[0m
+[0;32mI (843499) SENSOR_RAW: Valor Bruto Lido: 2545[0m
+[0;32mI (843499) WASM_VAL: Umidade do Solo = [4%][0m
+[0;32mI (843499) WASM_LOG: Status: [--------------------][0m
+[0;32mI (843499) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (846509) WASM_LOG: Rega finalizada.[0m
+[0;32mI (849669) SENSOR_RAW: Valor Bruto Lido: 2529[0m
+[0;32mI (849669) WASM_VAL: Umidade do Solo = [5%][0m
+[0;32mI (849669) WASM_LOG: Status: [#-------------------][0m
+[0;32mI (849669) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (852679) WASM_LOG: Rega finalizada.[0m
+[0;32mI (855839) SENSOR_RAW: Valor Bruto Lido: 2515[0m
+[0;32mI (855839) WASM_VAL: Umidade do Solo = [6%][0m
+[0;32mI (855839) WASM_LOG: Status: [#-------------------][0m
+[0;32mI (855839) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (858849) WASM_LOG: Rega finalizada.[0m
+[0;32mI (862009) SENSOR_RAW: Valor Bruto Lido: 2173[0m
+[0;32mI (862009) WASM_VAL: Umidade do Solo = [29%][0m
+[0;32mI (862009) WASM_LOG: Status: [#####---------------][0m
+[0;32mI (862009) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (865019) WASM_LOG: Rega finalizada.[0m
+[0;32mI (868179) SENSOR_RAW: Valor Bruto Lido: 2190[0m
+[0;32mI (868179) WASM_VAL: Umidade do Solo = [28%][0m
+[0;32mI (868179) WASM_LOG: Status: [#####---------------][0m
+[0;32mI (868179) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (871189) WASM_LOG: Rega finalizada.[0m
+[0;32mI (874349) SENSOR_RAW: Valor Bruto Lido: 2650[0m
+[0;32mI (874349) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (874349) WASM_LOG: Status: [--------------------][0m
+[0;32mI (874349) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (877359) WASM_LOG: Rega finalizada.[0m
+[0;32mI (880519) SENSOR_RAW: Valor Bruto Lido: 2652[0m
+[0;32mI (880519) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (880519) WASM_LOG: Status: [--------------------][0m
+[0;32mI (880519) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (883529) WASM_LOG: Rega finalizada.[0m
+[0;32mI (886689) SENSOR_RAW: Valor Bruto Lido: 2661[0m
+[0;32mI (886689) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (886689) WASM_LOG: Status: [--------------------][0m
+[0;32mI (886689) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (889699) WASM_LOG: Rega finalizada.[0m
+[0;32mI (892859) SENSOR_RAW: Valor Bruto Lido: 2665[0m
+[0;32mI (892859) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (892859) WASM_LOG: Status: [--------------------][0m
+[0;32mI (892859) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (895869) WASM_LOG: Rega finalizada.[0m
+[0;32mI (899029) SENSOR_RAW: Valor Bruto Lido: 2664[0m
+[0;32mI (899029) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (899029) WASM_LOG: Status: [--------------------][0m
+[0;32mI (899029) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (902039) WASM_LOG: Rega finalizada.[0m
+[0;32mI (905199) SENSOR_RAW: Valor Bruto Lido: 2659[0m
+[0;32mI (905199) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (905199) WASM_LOG: Status: [--------------------][0m
+[0;32mI (905199) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (908209) WASM_LOG: Rega finalizada.[0m
+[0;32mI (911369) SENSOR_RAW: Valor Bruto Lido: 2652[0m
+[0;32mI (911369) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (911369) WASM_LOG: Status: [--------------------][0m
+[0;32mI (911369) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (914379) WASM_LOG: Rega finalizada.[0m
+[0;32mI (917539) SENSOR_RAW: Valor Bruto Lido: 2651[0m
+[0;32mI (917539) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (917539) WASM_LOG: Status: [--------------------][0m
+[0;32mI (917539) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (920549) WASM_LOG: Rega finalizada.[0m
+[0;32mI (923709) SENSOR_RAW: Valor Bruto Lido: 2646[0m
+[0;32mI (923709) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (923709) WASM_LOG: Status: [--------------------][0m
+[0;32mI (923709) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (926719) WASM_LOG: Rega finalizada.[0m
+[0;32mI (929879) SENSOR_RAW: Valor Bruto Lido: 2651[0m
+[0;32mI (929879) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (929879) WASM_LOG: Status: [--------------------][0m
+[0;32mI (929879) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (932889) WASM_LOG: Rega finalizada.[0m
+[0;32mI (936049) SENSOR_RAW: Valor Bruto Lido: 2649[0m
+[0;32mI (936049) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (936049) WASM_LOG: Status: [--------------------][0m
+[0;32mI (936049) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (939059) WASM_LOG: Rega finalizada.[0m
+[0;32mI (942219) SENSOR_RAW: Valor Bruto Lido: 2652[0m
+[0;32mI (942219) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (942219) WASM_LOG: Status: [--------------------][0m
+[0;32mI (942219) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (945229) WASM_LOG: Rega finalizada.[0m
+[0;32mI (948389) SENSOR_RAW: Valor Bruto Lido: 2644[0m
+[0;32mI (948389) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (948389) WASM_LOG: Status: [--------------------][0m
+[0;32mI (948389) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (951399) WASM_LOG: Rega finalizada.[0m
+[0;32mI (954559) SENSOR_RAW: Valor Bruto Lido: 2640[0m
+[0;32mI (954559) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (954559) WASM_LOG: Status: [--------------------][0m
+[0;32mI (954559) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (957569) WASM_LOG: Rega finalizada.[0m
+[0;32mI (960729) SENSOR_RAW: Valor Bruto Lido: 2643[0m
+[0;32mI (960729) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (960729) WASM_LOG: Status: [--------------------][0m
+[0;32mI (960729) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (963739) WASM_LOG: Rega finalizada.[0m
+[0;32mI (966899) SENSOR_RAW: Valor Bruto Lido: 2636[0m
+[0;32mI (966899) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (966899) WASM_LOG: Status: [--------------------][0m
+[0;32mI (966899) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (969909) WASM_LOG: Rega finalizada.[0m
+[0;32mI (973069) SENSOR_RAW: Valor Bruto Lido: 2638[0m
+[0;32mI (973069) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (973069) WASM_LOG: Status: [--------------------][0m
+[0;32mI (973069) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (976079) WASM_LOG: Rega finalizada.[0m
+[0;32mI (979239) SENSOR_RAW: Valor Bruto Lido: 2638[0m
+[0;32mI (979239) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (979239) WASM_LOG: Status: [--------------------][0m
+[0;32mI (979239) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (982249) WASM_LOG: Rega finalizada.[0m
+[0;32mI (985409) SENSOR_RAW: Valor Bruto Lido: 2636[0m
+[0;32mI (985409) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (985409) WASM_LOG: Status: [--------------------][0m
+[0;32mI (985409) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (988419) WASM_LOG: Rega finalizada.[0m
+[0;32mI (991579) SENSOR_RAW: Valor Bruto Lido: 2636[0m
+[0;32mI (991579) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (991579) WASM_LOG: Status: [--------------------][0m
+[0;32mI (991579) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (994589) WASM_LOG: Rega finalizada.[0m
+[0;32mI (997749) SENSOR_RAW: Valor Bruto Lido: 2636[0m
+[0;32mI (997749) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (997749) WASM_LOG: Status: [--------------------][0m
+[0;32mI (997749) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1000759) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1003919) SENSOR_RAW: Valor Bruto Lido: 2636[0m
+[0;32mI (1003919) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1003919) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1003919) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1006929) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1010089) SENSOR_RAW: Valor Bruto Lido: 2627[0m
+[0;32mI (1010089) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1010089) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1010089) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1013099) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1016259) SENSOR_RAW: Valor Bruto Lido: 2639[0m
+[0;32mI (1016259) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1016259) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1016259) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1019269) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1022429) SENSOR_RAW: Valor Bruto Lido: 2636[0m
+[0;32mI (1022429) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1022429) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1022429) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1025439) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1028599) SENSOR_RAW: Valor Bruto Lido: 2633[0m
+[0;32mI (1028599) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1028599) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1028599) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1031609) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1034769) SENSOR_RAW: Valor Bruto Lido: 2634[0m
+[0;32mI (1034769) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1034769) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1034769) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1037779) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1040939) SENSOR_RAW: Valor Bruto Lido: 2635[0m
+[0;32mI (1040939) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1040939) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1040939) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1043949) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1047109) SENSOR_RAW: Valor Bruto Lido: 2627[0m
+[0;32mI (1047109) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1047109) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1047109) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1050119) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1053279) SENSOR_RAW: Valor Bruto Lido: 2625[0m
+[0;32mI (1053279) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1053279) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1053279) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1056289) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1059449) SENSOR_RAW: Valor Bruto Lido: 2634[0m
+[0;32mI (1059449) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1059449) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1059449) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1062459) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1065619) SENSOR_RAW: Valor Bruto Lido: 2631[0m
+[0;32mI (1065619) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1065619) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1065619) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1068629) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1071789) SENSOR_RAW: Valor Bruto Lido: 2631[0m
+[0;32mI (1071789) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1071789) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1071789) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1074799) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1077959) SENSOR_RAW: Valor Bruto Lido: 2629[0m
+[0;32mI (1077959) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1077959) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1077959) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1080969) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1084129) SENSOR_RAW: Valor Bruto Lido: 2636[0m
+[0;32mI (1084129) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1084129) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1084129) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1087139) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1090299) SENSOR_RAW: Valor Bruto Lido: 2625[0m
+[0;32mI (1090299) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1090299) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1090299) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1093309) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1096469) SENSOR_RAW: Valor Bruto Lido: 2631[0m
+[0;32mI (1096469) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1096469) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1096469) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1099479) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1102639) SENSOR_RAW: Valor Bruto Lido: 2627[0m
+[0;32mI (1102639) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1102639) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1102639) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1105649) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1108809) SENSOR_RAW: Valor Bruto Lido: 2632[0m
+[0;32mI (1108809) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1108809) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1108809) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1111819) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1114979) SENSOR_RAW: Valor Bruto Lido: 2628[0m
+[0;32mI (1114979) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1114979) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1114979) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1117989) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1121149) SENSOR_RAW: Valor Bruto Lido: 2628[0m
+[0;32mI (1121149) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1121149) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1121149) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1124159) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1127319) SENSOR_RAW: Valor Bruto Lido: 2629[0m
+[0;32mI (1127319) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1127319) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1127319) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1130329) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1133489) SENSOR_RAW: Valor Bruto Lido: 2624[0m
+[0;32mI (1133489) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1133489) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1133489) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1136499) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1139659) SENSOR_RAW: Valor Bruto Lido: 2616[0m
+[0;32mI (1139659) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1139659) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1139659) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1142669) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1145829) SENSOR_RAW: Valor Bruto Lido: 2636[0m
+[0;32mI (1145829) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1145829) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1145829) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1148839) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1151999) SENSOR_RAW: Valor Bruto Lido: 2642[0m
+[0;32mI (1151999) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1151999) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1151999) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1155009) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1158169) SENSOR_RAW: Valor Bruto Lido: 2595[0m
+[0;32mI (1158169) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1158169) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1158169) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1161179) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1164339) SENSOR_RAW: Valor Bruto Lido: 2492[0m
+[0;32mI (1164339) WASM_VAL: Umidade do Solo = [8%][0m
+[0;32mI (1164339) WASM_LOG: Status: [#-------------------][0m
+[0;32mI (1164339) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1167349) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1170509) SENSOR_RAW: Valor Bruto Lido: 2495[0m
+[0;32mI (1170509) WASM_VAL: Umidade do Solo = [7%][0m
+[0;32mI (1170509) WASM_LOG: Status: [#-------------------][0m
+[0;32mI (1170509) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1173519) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1176679) SENSOR_RAW: Valor Bruto Lido: 2281[0m
+[0;32mI (1176679) WASM_VAL: Umidade do Solo = [22%][0m
+[0;32mI (1176679) WASM_LOG: Status: [####----------------][0m
+[0;32mI (1176679) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1179689) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1182849) SENSOR_RAW: Valor Bruto Lido: 2326[0m
+[0;32mI (1182849) WASM_VAL: Umidade do Solo = [19%][0m
+[0;32mI (1182849) WASM_LOG: Status: [###-----------------][0m
+[0;32mI (1182849) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1185859) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1189019) SENSOR_RAW: Valor Bruto Lido: 2392[0m
+[0;32mI (1189019) WASM_VAL: Umidade do Solo = [14%][0m
+[0;32mI (1189019) WASM_LOG: Status: [##------------------][0m
+[0;32mI (1189019) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1192029) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1195189) SENSOR_RAW: Valor Bruto Lido: 2390[0m
+[0;32mI (1195189) WASM_VAL: Umidade do Solo = [14%][0m
+[0;32mI (1195189) WASM_LOG: Status: [##------------------][0m
+[0;32mI (1195189) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1198199) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1201359) SENSOR_RAW: Valor Bruto Lido: 2383[0m
+[0;32mI (1201359) WASM_VAL: Umidade do Solo = [15%][0m
+[0;32mI (1201359) WASM_LOG: Status: [###-----------------][0m
+[0;32mI (1201359) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1204369) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1207529) SENSOR_RAW: Valor Bruto Lido: 2374[0m
+[0;32mI (1207529) WASM_VAL: Umidade do Solo = [16%][0m
+[0;32mI (1207529) WASM_LOG: Status: [###-----------------][0m
+[0;32mI (1207529) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1210539) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1213699) SENSOR_RAW: Valor Bruto Lido: 2388[0m
+[0;32mI (1213699) WASM_VAL: Umidade do Solo = [15%][0m
+[0;32mI (1213699) WASM_LOG: Status: [###-----------------][0m
+[0;32mI (1213699) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1216709) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1219869) SENSOR_RAW: Valor Bruto Lido: 2568[0m
+[0;32mI (1219869) WASM_VAL: Umidade do Solo = [3%][0m
+[0;32mI (1219869) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1219869) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1222879) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1226039) SENSOR_RAW: Valor Bruto Lido: 2580[0m
+[0;32mI (1226039) WASM_VAL: Umidade do Solo = [2%][0m
+[0;32mI (1226039) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1226039) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1229049) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1232209) SENSOR_RAW: Valor Bruto Lido: 2588[0m
+[0;32mI (1232209) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1232209) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1232209) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1235219) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1238379) SENSOR_RAW: Valor Bruto Lido: 2592[0m
+[0;32mI (1238379) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1238379) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1238379) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1241389) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1244549) SENSOR_RAW: Valor Bruto Lido: 2596[0m
+[0;32mI (1244549) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1244549) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1244549) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1247559) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1250719) SENSOR_RAW: Valor Bruto Lido: 2590[0m
+[0;32mI (1250719) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1250719) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1250719) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1253729) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1256889) SENSOR_RAW: Valor Bruto Lido: 2585[0m
+[0;32mI (1256889) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1256889) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1256889) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1259899) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1263059) SENSOR_RAW: Valor Bruto Lido: 2591[0m
+[0;32mI (1263059) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1263059) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1263059) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1266069) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1269229) SENSOR_RAW: Valor Bruto Lido: 2588[0m
+[0;32mI (1269229) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1269229) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1269229) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1272239) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1275399) SENSOR_RAW: Valor Bruto Lido: 2586[0m
+[0;32mI (1275399) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1275399) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1275399) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1278409) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1281569) SENSOR_RAW: Valor Bruto Lido: 2602[0m
+[0;32mI (1281569) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1281569) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1281569) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1284579) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1287739) SENSOR_RAW: Valor Bruto Lido: 2601[0m
+[0;32mI (1287739) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1287739) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1287739) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1290749) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1293909) SENSOR_RAW: Valor Bruto Lido: 2596[0m
+[0;32mI (1293909) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1293909) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1293909) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1296919) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1300079) SENSOR_RAW: Valor Bruto Lido: 2583[0m
+[0;32mI (1300079) WASM_VAL: Umidade do Solo = [2%][0m
+[0;32mI (1300079) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1300079) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1303089) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1306249) SENSOR_RAW: Valor Bruto Lido: 2591[0m
+[0;32mI (1306249) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1306249) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1306249) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1309259) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1312419) SENSOR_RAW: Valor Bruto Lido: 2606[0m
+[0;32mI (1312419) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1312419) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1312419) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1315429) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1318589) SENSOR_RAW: Valor Bruto Lido: 2595[0m
+[0;32mI (1318589) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1318589) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1318589) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1321599) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1324759) SENSOR_RAW: Valor Bruto Lido: 2593[0m
+[0;32mI (1324759) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1324759) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1324759) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1327759) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1330919) SENSOR_RAW: Valor Bruto Lido: 2595[0m
+[0;32mI (1330919) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1330919) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1330919) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1333929) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1337089) SENSOR_RAW: Valor Bruto Lido: 2587[0m
+[0;32mI (1337089) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1337089) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1337089) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1340099) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1343259) SENSOR_RAW: Valor Bruto Lido: 2601[0m
+[0;32mI (1343259) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1343259) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1343259) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1346269) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1349429) SENSOR_RAW: Valor Bruto Lido: 2599[0m
+[0;32mI (1349429) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1349429) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1349429) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1352439) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1355599) SENSOR_RAW: Valor Bruto Lido: 2597[0m
+[0;32mI (1355599) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1355599) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1355599) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1358609) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1361769) SENSOR_RAW: Valor Bruto Lido: 2592[0m
+[0;32mI (1361769) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1361769) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1361769) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1364779) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1367939) SENSOR_RAW: Valor Bruto Lido: 2602[0m
+[0;32mI (1367939) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1367939) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1367939) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1370949) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1374109) SENSOR_RAW: Valor Bruto Lido: 2597[0m
+[0;32mI (1374109) WASM_VAL: Umidade do Solo = [1%][0m
+[0;32mI (1374109) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1374109) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1377119) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1380279) SENSOR_RAW: Valor Bruto Lido: 2607[0m
+[0;32mI (1380279) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1380279) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1380279) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1383289) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1386449) SENSOR_RAW: Valor Bruto Lido: 2603[0m
+[0;32mI (1386449) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (1386449) WASM_LOG: Status: [--------------------][0m
+[0;32mI (1386449) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (1389459) WASM_LOG: Rega finalizada.[0m
+[0;32mI (1392619) SENSOR_RAW: Valor Bruto Lido: 2593[0m
+[0;32mI (1392619) WASM_VAL: Umidade do Solo = [1

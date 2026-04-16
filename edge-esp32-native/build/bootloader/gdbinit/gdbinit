@@ -1,0 +1,2 @@
+source /home/pedrod/projects/UFABC/IC/IC-wasm-IoT/edge-esp32-native/build/bootloader/gdbinit/symbols
+source /home/pedrod/projects/UFABC/IC/IC-wasm-IoT/edge-esp32-native/build/bootloader/gdbinit/connect

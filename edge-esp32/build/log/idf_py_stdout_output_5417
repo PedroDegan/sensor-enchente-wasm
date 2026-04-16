@@ -1,0 +1,795 @@
+Command: /home/pedrod/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/pedrod/esp/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/pedrod/projects/UFABC/IC/IC-wasm-IoT/edge-esp32/build/wamr-simple.elf /home/pedrod/projects/UFABC/IC/IC-wasm-IoT/edge-esp32/build/bootloader/bootloader.elf -m '/home/pedrod/.espressif/python_env/idf5.5_py3.12_env/bin/python' '/home/pedrod/esp/esp-idf/tools/idf.py'
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Feb 26 2026 16:25:38[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v1.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (36) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=25d5ch (154972) map[0m
+[0;32mI (140) esp_image: segment 1: paddr=00035d84 vaddr=3ffb0000 size=0674ch ( 26444) load[0m
+[0;32mI (150) esp_image: segment 2: paddr=0003c4d8 vaddr=40080000 size=03b40h ( 15168) load[0m
+[0;32mI (156) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=d694ch (878924) map[0m
+[0;32mI (457) esp_image: segment 4: paddr=00116974 vaddr=40083b40 size=14c74h ( 85108) load[0m
+[0;32mI (490) esp_image: segment 5: paddr=0012b5f0 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (503) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (503) boot: Disabling RNG early entropy source...[0m
+[0;32mI (514) cpu_start: Multicore app[0m
+[0;32mI (522) cpu_start: Pro cpu start user code[0m
+[0;32mI (522) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (522) app_init: Application information:[0m
+[0;32mI (522) app_init: Project name:     wamr-simple[0m
+[0;32mI (527) app_init: App version:      c1107ed-dirty[0m
+[0;32mI (531) app_init: Compile time:     Mar  4 2026 21:34:59[0m
+[0;32mI (536) app_init: ELF file SHA256:  fef7af2fa...[0m
+[0;32mI (540) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (544) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (548) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (552) efuse_init: Chip rev:         v1.1[0m
+[0;32mI (556) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (562) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (567) heap_init: At 3FFBBA38 len 000245C8 (145 KiB): DRAM[0m
+[0;32mI (572) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (578) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (583) heap_init: At 400987B4 len 0000784C (30 KiB): IRAM[0m
+[0;32mI (590) spi_flash: detected chip: generic[0m
+[0;32mI (592) spi_flash: flash io: dio[0m
+[0;33mW (595) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (609) main_task: Started on CPU0[0m
+[0;32mI (619) main_task: Calling app_main()[0m
+[0;32mI (649) wifi:wifi driver task: 3ffc455c, prio:23, stack:6656, core=0[0m
+[0;32mI (659) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (659) wifi:wifi certification version: v7.0[0m
+[0;32mI (659) wifi:config NVS flash: enabled[0m
+[0;32mI (659) wifi:config nano formatting: disabled[0m
+[0;32mI (669) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (669) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (679) wifi:Init management short buffer num: 32[0m
+[0;32mI (679) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (679) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (689) wifi:Init static rx buffer num: 10[0m
+[0;32mI (689) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (699) wifi_init: rx ba win: 6[0m
+[0;32mI (699) wifi_init: accept mbox: 6[0m
+[0;32mI (699) wifi_init: tcpip mbox: 32[0m
+[0;32mI (699) wifi_init: udp mbox: 6[0m
+[0;32mI (709) wifi_init: tcp mbox: 6[0m
+[0;32mI (709) wifi_init: tcp tx win: 5760[0m
+[0;32mI (709) wifi_init: tcp rx win: 5760[0m
+[0;32mI (719) wifi_init: tcp mss: 1440[0m
+[0;32mI (719) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (719) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (729) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (769) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (849) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (939) wifi:mode : sta (80:64:6f:e8:6c:80)[0m
+[0;32mI (939) wifi:enable tsf[0m
+[0;32mI (3359) WIFI: Tentando conectar...[0m
+[0;32mI (3939) mdns_mem: mDNS task will be created from internal RAM[0m
+[0;32mI (3939) mDNS: Buscando IP do broker: raspberrypi.local[0m
+[0;32mI (5779) WIFI: Tentando conectar...[0m
+[0;33mW (6039) mDNS: Ainda buscando...[0m
+[0;32mI (8189) WIFI: Tentando conectar...[0m
+[0;33mW (9139) mDNS: Ainda buscando...[0m
+[0;32mI (10609) WIFI: Tentando conectar...[0m
+[0;33mW (12239) mDNS: Ainda buscando...[0m
+[0;32mI (13019) WIFI: Tentando conectar...[0m
+[0;33mW (15339) mDNS: Ainda buscando...[0m
+[0;33mW (15439) WIFI: Falha na rede principal. Tentando backup...[0m
+[0;33mW (15439) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (15479) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (15479) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (15489) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (15509) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (15519) wifi:<ba-add>idx:0 (ifx:0, 48:4b:d4:a0:09:80), tid:5, ssn:0, winSize:64[0m
+[0;32mI (15539) wifi:connected with Preguica, aid = 3, channel 6, BW20, bssid = 48:4b:d4:a0:09:80[0m
+[0;32mI (15539) wifi:security: WPA2-PSK, phy: bgn, rssi: -57[0m
+[0;32mI (15549) wifi:pm start, type: 1[0m
+
+[0;32mI (15549) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (15579) wifi:<ba-add>idx:1 (ifx:0, 48:4b:d4:a0:09:80), tid:6, ssn:0, winSize:64[0m
+[0;32mI (15609) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (15689) wifi:<ba-del>idx:0, tid:5[0m
+[0;32mI (15699) wifi:<ba-add>idx:0 (ifx:0, 48:4b:d4:a0:09:80), tid:0, ssn:0, winSize:64[0m
+[0;32mI (16589) esp_netif_handlers: sta ip: 192.168.0.66, mask: 255.255.255.0, gw: 192.168.0.1[0m
+[0;32mI (16589) WIFI: Conectado com sucesso![0m
+[0;33mW (18439) mDNS: Ainda buscando...[0m
+[0;33mW (21539) mDNS: Ainda buscando...[0m
+[0;33mW (24639) mDNS: Ainda buscando...[0m
+[0;33mW (27739) mDNS: Ainda buscando...[0m
+[0;33mW (30839) mDNS: Ainda buscando...[0m
+[0;33mW (33939) mDNS: Ainda buscando...[0m
+[0;33mW (34939) mDNS: mDNS falhou, usando IP de backup.[0m
+[0;32mI (36959) WASM_LOG: Iniciando Sistema de Irrigacao WASM...[0m
+[0;32mI (36959) main_task: Returned from app_main()[0m
+[1;31mE (44949) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (44949) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (44949) mqtt_client: Error transport connect[0m
+[0;32mI (45109) SENSOR_RAW: Valor Bruto Lido: 2647[0m
+[0;32mI (45109) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (45109) WASM_LOG: Status: [--------------------][0m
+[0;32mI (45109) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (48109) WASM_LOG: Rega finalizada.[0m
+[0;32mI (51269) SENSOR_RAW: Valor Bruto Lido: 2649[0m
+[0;32mI (51269) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (51269) WASM_LOG: Status: [--------------------][0m
+[0;32mI (51269) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (54269) WASM_LOG: Rega finalizada.[0m
+[0;32mI (57429) SENSOR_RAW: Valor Bruto Lido: 2647[0m
+[0;32mI (57429) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (57429) WASM_LOG: Status: [--------------------][0m
+[0;32mI (57429) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (60429) WASM_LOG: Rega finalizada.[0m
+[1;31mE (69959) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (69959) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (69959) mqtt_client: Error transport connect[0m
+[0;32mI (73119) SENSOR_RAW: Valor Bruto Lido: 1492[0m
+[0;32mI (73119) WASM_VAL: Umidade do Solo = [74%][0m
+[0;32mI (73119) WASM_LOG: Status: [##############------][0m
+[0;32mI (73119) WASM_LOG: Status: Solo OK.[0m
+[0;32mI (76279) SENSOR_RAW: Valor Bruto Lido: 1504[0m
+[0;32mI (76279) WASM_VAL: Umidade do Solo = [74%][0m
+[0;32mI (76279) WASM_LOG: Status: [##############------][0m
+[0;32mI (76279) WASM_LOG: Status: Solo OK.[0m
+[0;32mI (79439) SENSOR_RAW: Valor Bruto Lido: 2641[0m
+[0;32mI (79439) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (79439) WASM_LOG: Status: [--------------------][0m
+[0;32mI (79439) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (82439) WASM_LOG: Rega finalizada.[0m
+[0;32mI (84989) MQTT: Inscrito no tópico de configuração[0m
+[0;32mI (85599) SENSOR_RAW: Valor Bruto Lido: 2647[0m
+[0;32mI (85599) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (85599) WASM_LOG: Status: [--------------------][0m
+[0;32mI (85599) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (88609) WASM_LOG: Rega finalizada.[0m
+[0;32mI (91769) SENSOR_RAW: Valor Bruto Lido: 2651[0m
+[0;32mI (91769) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (91769) WASM_LOG: Status: [--------------------][0m
+[0;32mI (91769) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (94779) WASM_LOG: Rega finalizada.[0m
+[1;31mE (97839) mqtt_client: esp_mqtt_handle_transport_read_error: transport_read(): EOF[0m
+[1;31mE (97839) mqtt_client: esp_mqtt_handle_transport_read_error: transport_read() error: errno=128[0m
+[1;31mE (97849) mqtt_client: mqtt_process_receive: mqtt_message_receive() returned -2[0m
+[0;32mI (97939) SENSOR_RAW: Valor Bruto Lido: 2659[0m
+[0;32mI (97939) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (97939) WASM_LOG: Status: [--------------------][0m
+[0;32mI (97939) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (100939) WASM_LOG: Rega finalizada.[0m
+[0;32mI (104099) SENSOR_RAW: Valor Bruto Lido: 1662[0m
+[0;32mI (104099) WASM_VAL: Umidade do Solo = [63%][0m
+[0;32mI (104099) WASM_LOG: Status: [############--------][0m
+[0;32mI (104099) WASM_LOG: Status: Solo OK.[0m
+[0;32mI (107259) SENSOR_RAW: Valor Bruto Lido: 2646[0m
+[0;32mI (107259) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (107259) WASM_LOG: Status: [--------------------][0m
+[0;32mI (107259) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (110259) WASM_LOG: Rega finalizada.[0m
+[0;32mI (112879) MQTT: Inscrito no tópico de configuração[0m
+[0;32mI (113419) SENSOR_RAW: Valor Bruto Lido: 2646[0m
+[0;32mI (113419) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (113419) WASM_LOG: Status: [--------------------][0m
+[0;32mI (113419) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (116429) WASM_LOG: Rega finalizada.[0m
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Feb 26 2026 16:25:38[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v1.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (36) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=25d5ch (154972) map[0m
+[0;32mI (140) esp_image: segment 1: paddr=00035d84 vaddr=3ffb0000 size=0674ch ( 26444) load[0m
+[0;32mI (150) esp_image: segment 2: paddr=0003c4d8 vaddr=40080000 size=03b40h ( 15168) load[0m
+[0;32mI (156) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=d694ch (878924) map[0m
+[0;32mI (457) esp_image: segment 4: paddr=00116974 vaddr=40083b40 size=14c74h ( 85108) load[0m
+[0;32mI (490) esp_image: segment 5: paddr=0012b5f0 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (503) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (503) boot: Disabling RNG early entropy source...[0m
+[0;32mI (514) cpu_start: Multicore app[0m
+[0;32mI (522) cpu_start: Pro cpu start user code[0m
+[0;32mI (522) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (522) app_init: Application information:[0m
+[0;32mI (522) app_init: Project name:     wamr-simple[0m
+[0;32mI (527) app_init: App version:      c1107ed-dirty[0m
+[0;32mI (531) app_init: Compile time:     Mar  4 2026 21:34:59[0m
+[0;32mI (536) app_init: ELF file SHA256:  fef7af2fa...[0m
+[0;32mI (540) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (544) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (548) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (552) efuse_init: Chip rev:         v1.1[0m
+[0;32mI (556) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (562) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (567) heap_init: At 3FFBBA38 len 000245C8 (145 KiB): DRAM[0m
+[0;32mI (572) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (578) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (583) heap_init: At 400987B4 len 0000784C (30 KiB): IRAM[0m
+[0;32mI (590) spi_flash: detected chip: generic[0m
+[0;32mI (592) spi_flash: flash io: dio[0m
+[0;33mW (595) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (609) main_task: Started on CPU0[0m
+[0;32mI (619) main_task: Calling app_main()[0m
+[0;32mI (649) wifi:wifi driver task: 3ffc455c, prio:23, stack:6656, core=0[0m
+[0;32mI (659) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (659) wifi:wifi certification version: v7.0[0m
+[0;32mI (659) wifi:config NVS flash: enabled[0m
+[0;32mI (659) wifi:config nano formatting: disabled[0m
+[0;32mI (669) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (669) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (679) wifi:Init management short buffer num: 32[0m
+[0;32mI (679) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (679) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (689) wifi:Init static rx buffer num: 10[0m
+[0;32mI (689) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (699) wifi_init: rx ba win: 6[0m
+[0;32mI (699) wifi_init: accept mbox: 6[0m
+[0;32mI (699) wifi_init: tcpip mbox: 32[0m
+[0;32mI (699) wifi_init: udp mbox: 6[0m
+[0;32mI (709) wifi_init: tcp mbox: 6[0m
+[0;32mI (709) wifi_init: tcp tx win: 5760[0m
+[0;32mI (709) wifi_init: tcp rx win: 5760[0m
+[0;32mI (719) wifi_init: tcp mss: 1440[0m
+[0;32mI (719) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (719) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (729) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (769) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (849) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (869) wifi:mode : sta (80:64:6f:e8:6c:80)[0m
+[0;32mI (869) wifi:enable tsf[0m
+[0;32mI (3289) WIFI: Tentando conectar...[0m
+[0;32mI (3869) mdns_mem: mDNS task will be created from internal RAM[0m
+[0;32mI (3869) mDNS: Buscando IP do broker: raspberrypi.local[0m
+[0;32mI (5709) WIFI: Tentando conectar...[0m
+[0;33mW (5969) mDNS: Ainda buscando...[0m
+[0;32mI (8129) WIFI: Tentando conectar...[0m
+[0;33mW (9069) mDNS: Ainda buscando...[0m
+[0;32mI (10539) WIFI: Tentando conectar...[0m
+[0;33mW (12169) mDNS: Ainda buscando...[0m
+[0;32mI (12959) WIFI: Tentando conectar...[0m
+[0;33mW (15269) mDNS: Ainda buscando...[0m
+[0;33mW (15369) WIFI: Falha na rede principal. Tentando backup...[0m
+[0;33mW (15369) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (15479) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (15479) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (15489) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (15499) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (15509) wifi:<ba-add>idx:0 (ifx:0, 48:4b:d4:a0:09:80), tid:5, ssn:0, winSize:64[0m
+[0;32mI (15529) wifi:connected with Preguica, aid = 3, channel 6, BW20, bssid = 48:4b:d4:a0:09:80[0m
+[0;32mI (15529) wifi:security: WPA2-PSK, phy: bgn, rssi: -55[0m
+[0;32mI (15549) wifi:pm start, type: 1[0m
+
+[0;32mI (15549) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (15549) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (15579) wifi:<ba-add>idx:1 (ifx:0, 48:4b:d4:a0:09:80), tid:6, ssn:0, winSize:64[0m
+[0;32mI (15849) wifi:<ba-del>idx:0, tid:5[0m
+[0;32mI (15849) wifi:<ba-add>idx:0 (ifx:0, 48:4b:d4:a0:09:80), tid:0, ssn:0, winSize:64[0m
+[0;32mI (16589) esp_netif_handlers: sta ip: 192.168.0.66, mask: 255.255.255.0, gw: 192.168.0.1[0m
+[0;32mI (16589) WIFI: Conectado com sucesso![0m
+[0;32mI (17389) mDNS: Broker encontrado em: mqtt://192.168.0.122[0m
+[0;32mI (17439) MQTT: Inscrito no tópico de configuração[0m
+[0;32mI (19419) WASM_LOG: Iniciando Sistema de Irrigacao WASM...[0m
+[0;32mI (19429) main_task: Returned from app_main()[0m
+[0;32mI (19589) SENSOR_RAW: Valor Bruto Lido: 2641[0m
+[0;32mI (19589) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (19589) WASM_LOG: Status: [--------------------][0m
+[0;32mI (19589) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (22599) WASM_LOG: Rega finalizada.[0m
+[0;32mI (25759) SENSOR_RAW: Valor Bruto Lido: 2647[0m
+[0;32mI (25759) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (25759) WASM_LOG: Status: [--------------------][0m
+[0;32mI (25759) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (28769) WASM_LOG: Rega finalizada.[0m
+[0;32mI (31929) SENSOR_RAW: Valor Bruto Lido: 2647[0m
+[0;32mI (31929) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (31929) WASM_LOG: Status: [--------------------][0m
+[0;32mI (31929) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (34939) WASM_LOG: Rega finalizada.[0m
+[0;32mI (38099) SENSOR_RAW: Valor Bruto Lido: 1983[0m
+[0;32mI (38099) WASM_VAL: Umidade do Solo = [42%][0m
+[0;32mI (38099) WASM_LOG: Status: [########------------][0m
+[0;32mI (38099) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (41109) WASM_LOG: Rega finalizada.[0m
+[0;32mI (44269) SENSOR_RAW: Valor Bruto Lido: 2646[0m
+[0;32mI (44269) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (44269) WASM_LOG: Status: [--------------------][0m
+[0;32mI (44269) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (47279) WASM_LOG: Rega finalizada.[0m
+[0;32mI (50439) SENSOR_RAW: Valor Bruto Lido: 2649[0m
+[0;32mI (50439) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (50439) WASM_LOG: Status: [--------------------][0m
+[0;32mI (50439) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (53449) WASM_LOG: Rega finalizada.[0m
+[0;32mI (56609) SENSOR_RAW: Valor Bruto Lido: 2654[0m
+[0;32mI (56609) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (56609) WASM_LOG: Status: [--------------------][0m
+[0;32mI (56609) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (59619) WASM_LOG: Rega finalizada.[0m
+[0;32mI (62779) SENSOR_RAW: Valor Bruto Lido: 1741[0m
+[0;32mI (62779) WASM_VAL: Umidade do Solo = [58%][0m
+[0;32mI (62779) WASM_LOG: Status: [###########---------][0m
+[0;32mI (62779) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (65789) WASM_LOG: Rega finalizada.[0m
+[0;32mI (68949) SENSOR_RAW: Valor Bruto Lido: 1736[0m
+[0;32mI (68949) WASM_VAL: Umidade do Solo = [58%][0m
+[0;32mI (68949) WASM_LOG: Status: [###########---------][0m
+[0;32mI (68949) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (71959) WASM_LOG: Rega finalizada.[0m
+[0;32mI (75119) SENSOR_RAW: Valor Bruto Lido: 1731[0m
+[0;32mI (75119) WASM_VAL: Umidade do Solo = [58%][0m
+[0;32mI (75119) WASM_LOG: Status: [###########---------][0m
+[0;32mI (75119) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (78129) WASM_LOG: Rega finalizada.[0m
+[0;32mI (81289) SENSOR_RAW: Valor Bruto Lido: 1747[0m
+[0;32mI (81289) WASM_VAL: Umidade do Solo = [57%][0m
+[0;32mI (81289) WASM_LOG: Status: [###########---------][0m
+[0;32mI (81289) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (84299) WASM_LOG: Rega finalizada.[0m
+[0;32mI (87459) SENSOR_RAW: Valor Bruto Lido: 2660[0m
+[0;32mI (87459) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (87459) WASM_LOG: Status: [--------------------][0m
+[0;32mI (87459) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (90469) WASM_LOG: Rega finalizada.[0m
+[0;32mI (93629) SENSOR_RAW: Valor Bruto Lido: 2658[0m
+[0;32mI (93629) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (93629) WASM_LOG: Status: [--------------------][0m
+[0;32mI (93629) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (96639) WASM_LOG: Rega finalizada.[0m
+[0;32mI (99799) SENSOR_RAW: Valor Bruto Lido: 2662[0m
+[0;32mI (99799) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (99799) WASM_LOG: Status: [--------------------][0m
+[0;32mI (99799) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (102809) WASM_LOG: Rega finalizada.[0m
+[0;32mI (105969) SENSOR_RAW: Valor Bruto Lido: 2658[0m
+[0;32mI (105969) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (105969) WASM_LOG: Status: [--------------------][0m
+[0;32mI (105969) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (108979) WASM_LOG: Rega finalizada.[0m
+[0;32mI (112139) SENSOR_RAW: Valor Bruto Lido: 2658[0m
+[0;32mI (112139) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (112139) WASM_LOG: Status: [--------------------][0m
+[0;32mI (112139) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (115149) WASM_LOG: Rega finalizada.[0m
+[0;32mI (118309) SENSOR_RAW: Valor Bruto Lido: 2659[0m
+[0;32mI (118309) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (118309) WASM_LOG: Status: [--------------------][0m
+[0;32mI (118309) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (121319) WASM_LOG: Rega finalizada.[0m
+[0;32mI (124479) SENSOR_RAW: Valor Bruto Lido: 2657[0m
+[0;32mI (124479) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (124479) WASM_LOG: Status: [--------------------][0m
+[0;32mI (124479) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;33mW (125219) CONFIG: Novos Limites: S:3148 M:1100 L:1700[0m
+[0;32mI (127489) WASM_LOG: Rega finalizada.[0m
+[0;32mI (130649) SENSOR_RAW: Valor Bruto Lido: 2658[0m
+[0;32mI (130649) WASM_VAL: Umidade do Solo = [24%][0m
+[0;32mI (130649) WASM_LOG: Status: [####----------------][0m
+[0;32mI (130649) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (133659) WASM_LOG: Rega finalizada.[0m
+[0;32mI (136819) SENSOR_RAW: Valor Bruto Lido: 2657[0m
+[0;32mI (136819) WASM_VAL: Umidade do Solo = [24%][0m
+[0;32mI (136819) WASM_LOG: Status: [####----------------][0m
+[0;32mI (136819) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (139829) WASM_LOG: Rega finalizada.[0m
+[0;32mI (142989) SENSOR_RAW: Valor Bruto Lido: 1956[0m
+[0;32mI (142989) WASM_VAL: Umidade do Solo = [59%][0m
+[0;32mI (142989) WASM_LOG: Status: [###########---------][0m
+[0;32mI (142989) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (145999) WASM_LOG: Rega finalizada.[0m
+[0;32mI (149159) SENSOR_RAW: Valor Bruto Lido: 1968[0m
+[0;32mI (149159) WASM_VAL: Umidade do Solo = [58%][0m
+[0;32mI (149159) WASM_LOG: Status: [###########---------][0m
+[0;32mI (149159) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (152169) WASM_LOG: Rega finalizada.[0m
+[0;32mI (155329) SENSOR_RAW: Valor Bruto Lido: 1975[0m
+[0;32mI (155329) WASM_VAL: Umidade do Solo = [58%][0m
+[0;32mI (155329) WASM_LOG: Status: [###########---------][0m
+[0;32mI (155329) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (158339) WASM_LOG: Rega finalizada.[0m
+[0;32mI (161499) SENSOR_RAW: Valor Bruto Lido: 2659[0m
+[0;32mI (161499) WASM_VAL: Umidade do Solo = [24%][0m
+[0;32mI (161499) WASM_LOG: Status: [####----------------][0m
+[0;32mI (161499) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (164509) WASM_LOG: Rega finalizada.[0m
+[0;32mI (167669) SENSOR_RAW: Valor Bruto Lido: 2663[0m
+[0;32mI (167669) WASM_VAL: Umidade do Solo = [24%][0m
+[0;32mI (167669) WASM_LOG: Status: [####----------------][0m
+[0;32mI (167669) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (170679) WASM_LOG: Rega finalizada.[0m
+[0;32mI (173839) SENSOR_RAW: Valor Bruto Lido: 2655[0m
+[0;32mI (173839) WASM_VAL: Umidade do Solo = [25%][0m
+[0;32mI (173839) WASM_LOG: Status: [#####---------------][0m
+[0;32mI (173839) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (176849) WASM_LOG: Rega finalizada.[0m
+[0;32mI (180009) SENSOR_RAW: Valor Bruto Lido: 2666[0m
+[0;32mI (180009) WASM_VAL: Umidade do Solo = [24%][0m
+[0;32mI (180009) WASM_LOG: Status: [####----------------][0m
+[0;32mI (180009) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (183019) WASM_LOG: Rega finalizada.[0m
+[0;32mI (186179) SENSOR_RAW: Valor Bruto Lido: 2658[0m
+[0;32mI (186179) WASM_VAL: Umidade do Solo = [24%][0m
+[0;32mI (186179) WASM_LOG: Status: [####----------------][0m
+[0;32mI (186179) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Feb 26 2026 16:25:38[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v1.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (36) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=25d5ch (154972) map[0m
+[0;32mI (140) esp_image: segment 1: paddr=00035d84 vaddr=3ffb0000 size=0674ch ( 26444) load[0m
+[0;32mI (150) esp_image: segment 2: paddr=0003c4d8 vaddr=40080000 size=03b40h ( 15168) load[0m
+[0;32mI (156) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=d694ch (878924) map[0m
+[0;32mI (457) esp_image: segment 4: paddr=00116974 vaddr=40083b40 size=14c74h ( 85108) load[0m
+[0;32mI (490) esp_image: segment 5: paddr=0012b5f0 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (503) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (503) boot: Disabling RNG early entropy source...[0m
+[0;32mI (514) cpu_start: Multicore app[0m
+[0;32mI (522) cpu_start: Pro cpu start user code[0m
+[0;32mI (522) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (522) app_init: Application information:[0m
+[0;32mI (522) app_init: Project name:     wamr-simple[0m
+[0;32mI (526) app_init: App version:      c1107ed-dirty[0m
+[0;32mI (531) app_init: Compile time:     Mar  4 2026 21:34:59[0m
+[0;32mI (536) app_init: ELF file SHA256:  fef7af2fa...[0m
+[0;32mI (540) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (544) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (548) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (552) efuse_init: Chip rev:         v1.1[0m
+[0;32mI (556) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (562) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (567) heap_init: At 3FFBBA38 len 000245C8 (145 KiB): DRAM[0m
+[0;32mI (572) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (578) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (583) heap_init: At 400987B4 len 0000784C (30 KiB): IRAM[0m
+[0;32mI (590) spi_flash: detected chip: generic[0m
+[0;32mI (592) spi_flash: flash io: dio[0m
+[0;33mW (595) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (609) main_task: Started on CPU0[0m
+[0;32mI (619) main_task: Calling app_main()[0m
+[0;32mI (649) wifi:wifi driver task: 3ffc455c, prio:23, stack:6656, core=0[0m
+[0;32mI (659) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (659) wifi:wifi certification version: v7.0[0m
+[0;32mI (659) wifi:config NVS flash: enabled[0m
+[0;32mI (659) wifi:config nano formatting: disabled[0m
+[0;32mI (669) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (669) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (679) wifi:Init management short buffer num: 32[0m
+[0;32mI (679) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (679) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (689) wifi:Init static rx buffer num: 10[0m
+[0;32mI (689) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (699) wifi_init: rx ba win: 6[0m
+[0;32mI (699) wifi_init: accept mbox: 6[0m
+[0;32mI (699) wifi_init: tcpip mbox: 32[0m
+[0;32mI (699) wifi_init: udp mbox: 6[0m
+[0;32mI (709) wifi_init: tcp mbox: 6[0m
+[0;32mI (709) wifi_init: tcp tx win: 5760[0m
+[0;32mI (709) wifi_init: tcp rx win: 5760[0m
+[0;32mI (719) wifi_init: tcp mss: 1440[0m
+[0;32mI (719) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (719) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (729) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (769) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (849) wifi:mode : sta (80:64:6f:e8:6c:80)[0m
+[0;32mI (849) wifi:enable tsf[0m
+[0;32mI (899) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (899) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (2189) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (2199) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (2249) wifi:connected with Iphone de Pedroi, aid = 1, channel 6, BW20, bssid = f6:53:0d:9c:4d:53[0m
+[0;32mI (2249) wifi:security: WPA3-SAE, phy: bgn, rssi: -36[0m
+[0;32mI (2269) wifi:pm start, type: 1[0m
+
+[0;32mI (2269) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (2319) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (3579) esp_netif_handlers: sta ip: 172.20.10.2, mask: 255.255.255.240, gw: 172.20.10.1[0m
+[0;32mI (3579) WIFI: Conectado com sucesso![0m
+[0;32mI (3849) mdns_mem: mDNS task will be created from internal RAM[0m
+[0;32mI (3849) mDNS: Buscando IP do broker: raspberrypi.local[0m
+[0;33mW (5949) mDNS: Ainda buscando...[0m
+[0;33mW (9049) mDNS: Ainda buscando...[0m
+[0;33mW (12149) mDNS: Ainda buscando...[0m
+[0;33mW (15249) mDNS: Ainda buscando...[0m
+[0;33mW (18349) mDNS: Ainda buscando...[0m
+[0;33mW (21449) mDNS: Ainda buscando...[0m
+[0;33mW (24549) mDNS: Ainda buscando...[0m
+[0;33mW (27649) mDNS: Ainda buscando...[0m
+[0;33mW (30749) mDNS: Ainda buscando...[0m
+[0;33mW (33849) mDNS: Ainda buscando...[0m
+[0;33mW (34849) mDNS: mDNS falhou, usando IP de backup.[0m
+[0;32mI (34869) wifi:<ba-add>idx:0 (ifx:0, f6:53:0d:9c:4d:53), tid:0, ssn:2, winSize:64[0m
+[0;32mI (36869) WASM_LOG: Iniciando Sistema de Irrigacao WASM...[0m
+[0;32mI (36869) main_task: Returned from app_main()[0m
+[1;31mE (44859) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (44859) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (44859) mqtt_client: Error transport connect[0m
+[0;32mI (45019) SENSOR_RAW: Valor Bruto Lido: 2663[0m
+[0;32mI (45019) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (45019) WASM_LOG: Status: [--------------------][0m
+[0;32mI (45019) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (48019) WASM_LOG: Rega finalizada.[0m
+[0;32mI (51179) SENSOR_RAW: Valor Bruto Lido: 2663[0m
+[0;32mI (51179) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (51179) WASM_LOG: Status: [--------------------][0m
+[0;32mI (51179) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (54179) WASM_LOG: Rega finalizada.[0m
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Feb 26 2026 16:25:38[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v1.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (36) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=25d5ch (154972) map[0m
+[0;32mI (140) esp_image: segment 1: paddr=00035d84 vaddr=3ffb0000 size=0674ch ( 26444) load[0m
+[0;32mI (150) esp_image: segment 2: paddr=0003c4d8 vaddr=40080000 size=03b40h ( 15168) load[0m
+[0;32mI (157) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=d694ch (878924) map[0m
+[0;32mI (457) esp_image: segment 4: paddr=00116974 vaddr=40083b40 size=14c74h ( 85108) load[0m
+[0;32mI (490) esp_image: segment 5: paddr=0012b5f0 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (503) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (503) boot: Disabling RNG early entropy source...[0m
+[0;32mI (514) cpu_start: Multicore app[0m
+[0;32mI (522) cpu_start: Pro cpu start user code[0m
+[0;32mI (522) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (522) app_init: Application information:[0m
+[0;32mI (522) app_init: Project name:     wamr-simple[0m
+[0;32mI (527) app_init: App version:      c1107ed-dirty[0m
+[0;32mI (531) app_init: Compile time:     Mar  4 2026 21:34:59[0m
+[0;32mI (536) app_init: ELF file SHA256:  fef7af2fa...[0m
+[0;32mI (540) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (544) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (548) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (552) efuse_init: Chip rev:         v1.1[0m
+[0;32mI (556) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (562) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (567) heap_init: At 3FFBBA38 len 000245C8 (145 KiB): DRAM[0m
+[0;32mI (572) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (578) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (583) heap_init: At 400987B4 len 0000784C (30 KiB): IRAM[0m
+[0;32mI (590) spi_flash: detected chip: generic[0m
+[0;32mI (592) spi_flash: flash io: dio[0m
+[0;33mW (595) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (609) main_task: Started on CPU0[0m
+[0;32mI (619) main_task: Calling app_main()[0m
+[0;32mI (649) wifi:wifi driver task: 3ffc455c, prio:23, stack:6656, core=0[0m
+[0;32mI (659) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (659) wifi:wifi certification version: v7.0[0m
+[0;32mI (659) wifi:config NVS flash: enabled[0m
+[0;32mI (659) wifi:config nano formatting: disabled[0m
+[0;32mI (669) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (669) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (679) wifi:Init management short buffer num: 32[0m
+[0;32mI (679) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (679) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (689) wifi:Init static rx buffer num: 10[0m
+[0;32mI (689) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (699) wifi_init: rx ba win: 6[0m
+[0;32mI (699) wifi_init: accept mbox: 6[0m
+[0;32mI (699) wifi_init: tcpip mbox: 32[0m
+[0;32mI (699) wifi_init: udp mbox: 6[0m
+[0;32mI (709) wifi_init: tcp mbox: 6[0m
+[0;32mI (709) wifi_init: tcp tx win: 5760[0m
+[0;32mI (709) wifi_init: tcp rx win: 5760[0m
+[0;32mI (719) wifi_init: tcp mss: 1440[0m
+[0;32mI (719) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (719) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (729) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (739) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (819) wifi:mode : sta (80:64:6f:e8:6c:80)[0m
+[0;32mI (819) wifi:enable tsf[0m
+[0;32mI (829) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (839) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (2129) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (2129) wifi:Association refused temporarily time 196, comeback time 296 (TUs)[0m
+[0;32mI (2439) wifi:state: assoc -> auth (0xb0)[0m
+[0;32mI (3719) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3739) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3819) mdns_mem: mDNS task will be created from internal RAM[0m
+[0;32mI (3819) mDNS: Buscando IP do broker: raspberrypi.local[0m
+[0;33mW (5919) mDNS: Ainda buscando...[0m
+[0;32mI (7819) wifi:state: run -> init (0x2c0)[0m
+[0;32mI (7839) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (7839) WIFI: Tentando conectar...[0m
+[0;33mW (9019) mDNS: Ainda buscando...[0m
+[0;32mI (10259) WIFI: Tentando conectar...[0m
+[0;32mI (10269) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (10279) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (11569) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (11599) wifi:state: assoc -> run (0x10)[0m
+[0;33mW (12119) mDNS: Ainda buscando...[0m
+[0;33mW (15219) mDNS: Ainda buscando...[0m
+[0;33mW (18319) mDNS: Ainda buscando...[0m
+[0;33mW (21419) mDNS: Ainda buscando...[0m
+[0;32mI (21599) wifi:state: run -> init (0xcc00)[0m
+[0;32mI (21609) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (21609) WIFI: Tentando conectar...[0m
+[0;32mI (24029) WIFI: Tentando conectar...[0m
+[0;32mI (24039) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (24039) wifi:state: init -> auth (0xb0)[0m
+[0;33mW (24699) mDNS: Ainda buscando...[0m
+[0;32mI (25329) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (25349) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (25389) wifi:connected with Iphone de Pedroi, aid = 1, channel 6, BW20, bssid = f6:53:0d:9c:4d:53[0m
+[0;32mI (25399) wifi:security: WPA3-SAE, phy: bgn, rssi: -52[0m
+[0;32mI (25399) wifi:pm start, type: 1[0m
+
+[0;32mI (25399) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (25459) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (26449) esp_netif_handlers: sta ip: 172.20.10.2, mask: 255.255.255.240, gw: 172.20.10.1[0m
+[0;32mI (26449) WIFI: Conectado com sucesso![0m
+[0;33mW (27719) mDNS: Ainda buscando...[0m
+[0;32mI (29749) wifi:starting SA query procedure with AP(f6:53:0d:9c:4d:53)[0m
+[0;32mI (29749) wifi:Send SA Query req with transaction id 2355[0m
+[0;32mI (29949) wifi:Send SA Query req with transaction id 4f0b[0m
+[0;32mI (30149) wifi:Send SA Query req with transaction id 7b90[0m
+[0;32mI (30349) wifi:Send SA Query req with transaction id 7f21[0m
+[0;32mI (30549) wifi:Send SA Query req with transaction id 4c94[0m
+[0;32mI (30749) wifi:Send SA Query req with transaction id d3e9[0m
+[0;32mI (30779) wifi:No response to 6 SA Queries, reset connection sending disassoc[0m
+[0;32mI (30779) wifi:state: run -> init (0xd100)[0m
+[0;32mI (30789) wifi:pm stop, total sleep time: 3176658 us / 5386002 us[0m
+
+[0;32mI (30789) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (30789) WIFI: Tentando conectar...[0m
+[0;32mI (30799) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (30809) wifi:state: init -> auth (0xb0)[0m
+[0;33mW (30929) mDNS: Ainda buscando...[0m
+[0;32mI (30929) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (30939) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (30999) wifi:connected with Iphone de Pedroi, aid = 1, channel 6, BW20, bssid = f6:53:0d:9c:4d:53[0m
+[0;32mI (30999) wifi:security: WPA3-SAE, phy: bgn, rssi: -39[0m
+[0;32mI (30999) wifi:pm start, type: 1[0m
+
+[0;32mI (31089) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (32039) esp_netif_handlers: sta ip: 172.20.10.2, mask: 255.255.255.240, gw: 172.20.10.1[0m
+[0;32mI (32039) WIFI: Conectado com sucesso![0m
+[0;33mW (34019) mDNS: Ainda buscando...[0m
+[0;33mW (35019) mDNS: mDNS falhou, usando IP de backup.[0m
+[0;32mI (35039) wifi:<ba-add>idx:0 (ifx:0, f6:53:0d:9c:4d:53), tid:0, ssn:2, winSize:64[0m
+[1;31mE (35299) esp-tls: [sock=54] delayed connect error: Connection reset by peer[0m
+[1;31mE (35299) transport_base: Failed to open a new connection: 32772[0m
+[1;31mE (35299) mqtt_client: Error transport connect[0m
+[0;32mI (37049) WASM_LOG: Iniciando Sistema de Irrigacao WASM...[0m
+[0;32mI (37049) main_task: Returned from app_main()[0m
+[0;32mI (37209) SENSOR_RAW: Valor Bruto Lido: 2668[0m
+[0;32mI (37209) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (37209) WASM_LOG: Status: [--------------------][0m
+[0;32mI (37209) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (40209) WASM_LOG: Rega finalizada.[0m
+[0;32mI (43369) SENSOR_RAW: Valor Bruto Lido: 2657[0m
+[0;32mI (43369) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (43369) WASM_LOG: Status: [--------------------][0m
+[0;32mI (43369) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (46369) WASM_LOG: Rega finalizada.[0m
+[0;32mI (49529) SENSOR_RAW: Valor Bruto Lido: 2662[0m
+[0;32mI (49529) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (49529) WASM_LOG: Status: [--------------------][0m
+[0;32mI (49529) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[1;31mE (50349) esp-tls: [sock=54] delayed connect error: Connection reset by peer[0m
+[1;31mE (50349) transport_base: Failed to open a new connection: 32772[0m
+[1;31mE (50349) mqtt_client: Error transport connect[0m
+[0;32mI (52529) WASM_LOG: Rega finalizada.[0m
+[0;32mI (55689) SENSOR_RAW: Valor Bruto Lido: 2661[0m
+[0;32mI (55689) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (55689) WASM_LOG: Status: [--------------------][0m
+[0;32mI (55689) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (58689) WASM_LOG: Rega finalizada.[0m
+[0;32mI (61849) SENSOR_RAW: Valor Bruto Lido: 2665[0m
+[0;32mI (61849) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (61849) WASM_LOG: Status: [--------------------][0m
+[0;32mI (61849) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (64849) WASM_LOG: Rega finalizada.[0m
+[1;31mE (66319) esp-tls: [sock=54] delayed connect error: Connection reset by peer[0m
+[1;31mE (66329) transport_base: Failed to open a new connection: 32772[0m
+[1;31mE (66329) mqtt_client: Error transport connect[0m
+[0;32mI (68009) SENSOR_RAW: Valor Bruto Lido: 2663[0m
+[0;32mI (68009) WASM_VAL: Umidade do Solo = [0%][0m
+[0;32mI (68009) WASM_LOG: Status: [--------------------][0m
+[0;32mI (68009) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (71009) WASM_LOG: Rega finalizada.[0m
+[0;32mI (2139) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (2159) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (2189) wifi:connected with Iphone de Pedroi, aid = 1, channel 6, BW20, bssid = 3e:a2:b9:16:5b:80[0m
+[0;32mI (2189) wifi:security: WPA3-SAE, phy: bgn, rssi: -49[0m
+[0;32mI (2199) wifi:pm start, type: 1[0m
+
+[0;32mI (2199) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (2219) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (3249) esp_netif_handlers: sta ip: 172.20.10.2, mask: 255.255.255.240, gw: 172.20.10.1[0m
+[0;32mI (3249) WIFI: Conectado com sucesso![0m
+[0;32mI (3839) mdns_mem: mDNS task will be created from internal RAM[0m
+[0;32mI (3839) mDNS: Buscando IP do broker: raspberrypi.local[0m
+[0;33mW (5939) mDNS: Ainda buscando...[0m
+[0;33mW (9039) mDNS: Ainda buscando...[0m
+[0;33mW (12139) mDNS: Ainda buscando...[0m
+[0;33mW (15239) mDNS: Ainda buscando...[0m
+[0;33mW (18339) mDNS: Ainda buscando...[0m
+[0;33mW (21439) mDNS: Ainda buscando...[0m
+[0;33mW (24539) mDNS: Ainda buscando...[0m
+[0;33mW (27639) mDNS: Ainda buscando...[0m
+[0;33mW (30739) mDNS: Ainda buscando...[0m
+[0;33mW (33839) mDNS: Ainda buscando...[0m
+[0;33mW (34839) mDNS: mDNS falhou, usando IP de backup.[0m
+[0;32mI (34849) wifi:<ba-add>idx:0 (ifx:0, 3e:a2:b9:16:5b:80), tid:0, ssn:2, winSize:64[0m
+[1;31mE (34889) esp-tls: [sock=54] delayed connect error: Connection reset by peer[0m
+[1;31mE (34889) transport_base: Failed to open a new connection: 32772[0m
+[1;31mE (34889) mqtt_client: Error transport connect[0m
+[0;32mI (36859) WASM_LOG: Iniciando Sistema de Irrigacao WASM...[0m
+[0;32mI (36859) main_task: Returned from app_main()[0m
+[0;32mI (37019) SENSOR_RAW: Valor Bruto Lido: 2537[0m
+[0;32mI (37019) WASM_VAL: Umidade do Solo = [5%][0m
+[0;32mI (37019) WASM_LOG: Status: [#-------------------][0m
+[0;32mI (37019) WASM_LOG: Status: Solo Seco! Ligando Bomba.[0m
+[0;32mI (40019) WASM_LOG: Rega finalizada.[0m

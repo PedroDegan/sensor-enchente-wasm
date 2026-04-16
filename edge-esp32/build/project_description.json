@@ -1,7 +1,7 @@
 {
     "version":            "1.2",
     "project_name":       "wamr-simple",
-    "project_version":    "c1107ed-dirty",
+    "project_version":    "8656865e-dirty",
     "project_path":       "/home/pedrod/projects/UFABC/IC/IC-wasm-IoT/edge-esp32",
     "idf_path":           "/home/pedrod/esp/esp-idf",
     "build_dir":          "/home/pedrod/projects/UFABC/IC/IC-wasm-IoT/edge-esp32/build",
