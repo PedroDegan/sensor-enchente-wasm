@@ -2,19 +2,21 @@ import streamlit as st
 import pandas as pd
 import json, os
 import paho.mqtt.client as mqtt
+import time, csv
 from streamlit_autorefresh import st_autorefresh
 
 WASM_FILE   = "guest.wasm"
-BROKER_IP   = "192.168.0.122"
+BROKER_IP   = "172.20.10.4"
 TOPIC       = "ic/esp32/data"
 BUFFER_FILE = "mqtt_temp_data.json"
+LOG_FILE = "dados_cloud.csv"
 
 st.set_page_config(page_title="UFABC IC - Cloud Node", layout="wide")
 st_autorefresh(interval=1000, key="cloud_node_refresh")
 
 if 'history' not in st.session_state:
     st.session_state.history = pd.DataFrame(
-        columns=['timestamp', 'raw', 'pct', 'irrigar'])
+        columns=['timestamp', 'raw', 'pct', 'irrigar', 't_wasm', 't_native'])
 
 # ============================================================
 # Lógica nativa — espelho exato do guest.c
@@ -26,7 +28,7 @@ def native_process(raw, seco, molhado, limiar):
     return (irrigar << 8) | (pct & 0xFF)
 
 # ============================================================
-# WASM setup — falha graciosamente se guest.wasm não existir
+# WASM setup
 # ============================================================
 @st.cache_resource
 def load_wasm():
@@ -49,6 +51,17 @@ def load_wasm():
         return None, None, False
 
 store, wasm_process, USE_WASM = load_wasm()
+
+# ============================================================
+# CSV
+# ============================================================
+def save_to_csv(data_dict):
+    file_exists = os.path.isfile(LOG_FILE)
+    with open(LOG_FILE, 'a', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=data_dict.keys())
+        if not file_exists:
+            writer.writeheader()
+        writer.writerow(data_dict)
 
 # ============================================================
 # MQTT
@@ -107,9 +120,18 @@ if os.path.exists(BUFFER_FILE):
         limiar  = payload.get("limiar",  s_limiar)
 
         if USE_WASM:
+            t0 = time.perf_counter()            
             result_packed = wasm_process(store, raw, seco, molhado, limiar)
+            t_wasm = (time.perf_counter() - t0) * 1000
         else:
+            t_wasm = 0.0
             result_packed = native_process(raw, seco, molhado, limiar)
+
+        t0 = time.perf_counter()
+        _ = native_process(raw, seco, molhado, limiar)
+        t_native = (time.perf_counter() - t0) * 1000
+
+        
 
         pct     = result_packed & 0xFF
         irrigar = (result_packed >> 8) & 0x1
@@ -119,9 +141,20 @@ if os.path.exists(BUFFER_FILE):
             'raw':       raw,
             'pct':       pct,
             'irrigar':   irrigar,
+            't_wasm':    t_wasm,
+            't_native':  t_native,
         }])
         st.session_state.history = pd.concat(
             [st.session_state.history, new_df], ignore_index=True).tail(50)
+        result = {
+            'timestamp': pd.Timestamp.now(),
+            'raw':       raw,
+            'pct':       pct,
+            'irrigar':   irrigar,
+            't_wasm':    t_wasm,
+            't_native':  t_native,
+        }
+        save_to_csv(result)
     except:
         pass
 
@@ -132,10 +165,12 @@ if not st.session_state.history.empty:
     df   = st.session_state.history
     last = df.iloc[-1]
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4, col5 = st.columns(5)
     col1.metric("ADC Bruto", f"{int(last['raw'])}")
     col2.metric("Umidade",   f"{int(last['pct'])}%")
     col3.metric("Irrigando", "Sim" if last['irrigar'] else "Não")
+    col4.metric("Time WASM", f"{last['t_wasm']:.4f}")
+    col5.metric("Time Native", f"{last['t_native']:.4f}")
 
     st.subheader("Monitoramento")
     st.line_chart(df.set_index('timestamp')[['raw', 'pct']])

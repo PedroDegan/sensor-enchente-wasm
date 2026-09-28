@@ -7,6 +7,7 @@ idf_component_register(
     REQUIRES
         mqtt
         esp_wifi
+        esp_timer
         nvs_flash
         esp_driver_gpio
         esp_adc

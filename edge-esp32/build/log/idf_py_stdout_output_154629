@@ -1,0 +1,1556 @@
+Command: /home/pedrod/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/pedrod/esp/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/pedrod/projects/UFABC/IC/IC-wasm-IoT/edge-esp32/build/wamr-simple.elf /home/pedrod/projects/UFABC/IC/IC-wasm-IoT/edge-esp32/build/bootloader/bootloader.elf -m '/home/pedrod/.espressif/python_env/idf5.5_py3.12_env/bin/python' '/home/pedrod/esp/esp-idf/tools/idf.py'
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Feb 26 2026 16:25:38[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v1.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=260cch (155852) map[0m
+[0;32mI (141) esp_image: segment 1: paddr=000360f4 vaddr=3ffb0000 size=05cdch ( 23772) load[0m
+[0;32mI (150) esp_image: segment 2: paddr=0003bdd8 vaddr=40080000 size=04240h ( 16960) load[0m
+[0;32mI (157) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=db864h (899172) map[0m
+[0;32mI (464) esp_image: segment 4: paddr=0011b88c vaddr=40084240 size=14574h ( 83316) load[0m
+[0;32mI (497) esp_image: segment 5: paddr=0012fe08 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (509) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (509) boot: Disabling RNG early entropy source...[0m
+[0;32mI (520) cpu_start: Multicore app[0m
+[0;32mI (528) cpu_start: Pro cpu start user code[0m
+[0;32mI (528) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (528) app_init: Application information:[0m
+[0;32mI (528) app_init: Project name:     wamr-simple[0m
+[0;32mI (533) app_init: App version:      8656865e-dirty[0m
+[0;32mI (537) app_init: Compile time:     Apr  8 2026 14:42:55[0m
+[0;32mI (542) app_init: ELF file SHA256:  c500e7704...[0m
+[0;32mI (547) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (550) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (554) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (558) efuse_init: Chip rev:         v1.1[0m
+[0;32mI (562) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (568) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (573) heap_init: At 3FFBAFC8 len 00025038 (148 KiB): DRAM[0m
+[0;32mI (579) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (584) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (590) heap_init: At 400987B4 len 0000784C (30 KiB): IRAM[0m
+[0;32mI (596) spi_flash: detected chip: generic[0m
+[0;32mI (598) spi_flash: flash io: dio[0m
+[0;33mW (601) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (615) main_task: Started on CPU0[0m
+[0;32mI (625) main_task: Calling app_main()[0m
+[0;32mI (655) wifi:wifi driver task: 3ffc3a68, prio:23, stack:6656, core=0[0m
+[0;32mI (665) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (665) wifi:wifi certification version: v7.0[0m
+[0;32mI (665) wifi:config NVS flash: enabled[0m
+[0;32mI (665) wifi:config nano formatting: disabled[0m
+[0;32mI (675) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (675) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (675) wifi:Init management short buffer num: 32[0m
+[0;32mI (685) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (685) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (695) wifi:Init static rx buffer num: 10[0m
+[0;32mI (695) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (705) wifi_init: rx ba win: 6[0m
+[0;32mI (705) wifi_init: accept mbox: 6[0m
+[0;32mI (705) wifi_init: tcpip mbox: 32[0m
+[0;32mI (705) wifi_init: udp mbox: 6[0m
+[0;32mI (715) wifi_init: tcp mbox: 6[0m
+[0;32mI (715) wifi_init: tcp tx win: 5760[0m
+[0;32mI (715) wifi_init: tcp rx win: 5760[0m
+[0;32mI (725) wifi_init: tcp mss: 1440[0m
+[0;32mI (725) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (725) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (735) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (745) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (825) wifi:mode : sta (80:64:6f:e8:6c:80)[0m
+[0;32mI (825) wifi:enable tsf[0m
+[0;32mI (845) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (845) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (855) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (865) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (895) wifi:connected with Iphone de Pedroi, aid = 3, channel 6, BW20, bssid = 76:d4:a8:38:8a:23[0m
+[0;32mI (895) wifi:security: WPA2-PSK, phy: bgn, rssi: -64[0m
+[0;32mI (905) wifi:pm start, type: 1[0m
+
+[0;32mI (905) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (915) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (2175) esp_netif_handlers: sta ip: 172.20.10.3, mask: 255.255.255.240, gw: 172.20.10.1[0m
+[0;32mI (2175) WIFI: Conectado![0m
+[0;32mI (3825) mdns_mem: mDNS task will be created from internal RAM[0m
+[0;32mI (3935) mDNS: Broker: mqtt://172.20.10.4[0m
+[0;32mI (3955) wifi:<ba-add>idx:0 (ifx:0, 76:d4:a8:38:8a:23), tid:0, ssn:2, winSize:64[0m
+[0;32mI (3995) MQTT: Inscrito em ic/esp32/config[0m
+[0;32mI (5955) WAMR_IRRIGADOR: WASM runtime pronto. Iniciando loop de controle.[0m
+[0;32mI (5955) main_task: Returned from app_main()[0m
+[0;32mI (6115) SENSOR: Raw ADC: 2629[0m
+[0;32mI (6115) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (6115) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (6115) MQTT: Publicado: {"raw":2629,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (6125) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (12285) SENSOR: Raw ADC: 2633[0m
+[0;32mI (12285) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (12285) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (12285) MQTT: Publicado: {"raw":2633,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (12295) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (18455) SENSOR: Raw ADC: 2629[0m
+[0;32mI (18455) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (18455) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (18455) MQTT: Publicado: {"raw":2629,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (18465) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (24625) SENSOR: Raw ADC: 2630[0m
+[0;32mI (24625) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (24625) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (24625) MQTT: Publicado: {"raw":2630,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (24635) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (30805) SENSOR: Raw ADC: 2636[0m
+[0;32mI (30805) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (30805) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (30805) MQTT: Publicado: {"raw":2636,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (30815) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (36975) SENSOR: Raw ADC: 2626[0m
+[0;32mI (36975) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (36975) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (36975) MQTT: Publicado: {"raw":2626,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (36985) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (43145) SENSOR: Raw ADC: 2630[0m
+[0;32mI (43145) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (43145) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (43145) MQTT: Publicado: {"raw":2630,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (43155) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (49315) SENSOR: Raw ADC: 2634[0m
+[0;32mI (49315) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (49315) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (49315) MQTT: Publicado: {"raw":2634,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (49325) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (55485) SENSOR: Raw ADC: 2625[0m
+[0;32mI (55485) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (55485) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (55485) MQTT: Publicado: {"raw":2625,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (55495) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (61655) SENSOR: Raw ADC: 2627[0m
+[0;32mI (61655) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (61655) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (61655) MQTT: Publicado: {"raw":2627,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (61665) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (67825) SENSOR: Raw ADC: 2626[0m
+[0;32mI (67825) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (67825) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (67825) MQTT: Publicado: {"raw":2626,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (67835) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (73995) SENSOR: Raw ADC: 2628[0m
+[0;32mI (73995) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (73995) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (73995) MQTT: Publicado: {"raw":2628,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (74005) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (80165) SENSOR: Raw ADC: 2631[0m
+[0;32mI (80165) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (80165) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (80165) MQTT: Publicado: {"raw":2631,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (80175) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (86335) SENSOR: Raw ADC: 2628[0m
+[0;32mI (86335) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (86335) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (86335) MQTT: Publicado: {"raw":2628,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (86345) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (92505) SENSOR: Raw ADC: 2631[0m
+[0;32mI (92505) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (92505) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (92505) MQTT: Publicado: {"raw":2631,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (92515) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (98675) SENSOR: Raw ADC: 1278[0m
+[0;32mI (98675) WASM_LOG: Umidade = [89%] [#################---][0m
+[0;32mI (98675) WAMR_IRRIGADOR: WASM → pct=89% irrigar=0[0m
+[0;32mI (98675) MQTT: Publicado: {"raw":1278,"pct":89,"irrigar":0,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;32mI (98685) WAMR_IRRIGADOR: Solo OK.[0m
+[0;32mI (101845) SENSOR: Raw ADC: 1279[0m
+[0;32mI (101845) WASM_LOG: Umidade = [89%] [#################---][0m
+[0;32mI (101845) WAMR_IRRIGADOR: WASM → pct=89% irrigar=0[0m
+[0;32mI (101845) MQTT: Publicado: {"raw":1279,"pct":89,"irrigar":0,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;32mI (101855) WAMR_IRRIGADOR: Solo OK.[0m
+[0;32mI (105015) SENSOR: Raw ADC: 2008[0m
+[0;32mI (105015) WASM_LOG: Umidade = [40%] [########------------][0m
+[0;32mI (105015) WAMR_IRRIGADOR: WASM → pct=40% irrigar=1[0m
+[0;32mI (105015) MQTT: Publicado: {"raw":2008,"pct":40,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (105025) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (111195) SENSOR: Raw ADC: 2593[0m
+[0;32mI (111195) WASM_LOG: Umidade = [1%] [--------------------][0m
+[0;32mI (111195) WAMR_IRRIGADOR: WASM → pct=1% irrigar=1[0m
+[0;32mI (111195) MQTT: Publicado: {"raw":2593,"pct":1,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (111205) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (117365) SENSOR: Raw ADC: 2641[0m
+[0;32mI (117365) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (117365) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (117365) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (117375) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (123535) SENSOR: Raw ADC: 2640[0m
+[0;32mI (123535) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (123535) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (123535) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (123545) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (129705) SENSOR: Raw ADC: 2638[0m
+[0;32mI (129705) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (129705) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (129705) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (129715) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (135875) SENSOR: Raw ADC: 2638[0m
+[0;32mI (135875) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (135875) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (135875) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (135885) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (142045) SENSOR: Raw ADC: 2641[0m
+[0;32mI (142045) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (142045) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (142045) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (142055) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (148215) SENSOR: Raw ADC: 2639[0m
+[0;32mI (148215) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (148215) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (148215) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (148225) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (154385) SENSOR: Raw ADC: 2644[0m
+[0;32mI (154385) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (154385) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (154385) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (154395) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (160555) SENSOR: Raw ADC: 2641[0m
+[0;32mI (160555) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (160555) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (160555) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (160565) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (166725) SENSOR: Raw ADC: 2640[0m
+[0;32mI (166725) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (166725) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (166725) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (166735) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (172895) SENSOR: Raw ADC: 2638[0m
+[0;32mI (172895) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (172895) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (172895) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (172905) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (179065) SENSOR: Raw ADC: 2642[0m
+[0;32mI (179065) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (179065) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (179065) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (179075) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (185235) SENSOR: Raw ADC: 2640[0m
+[0;32mI (185235) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (185235) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (185235) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (185245) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (191405) SENSOR: Raw ADC: 2639[0m
+[0;32mI (191405) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (191405) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (191405) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (191415) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (197575) SENSOR: Raw ADC: 2645[0m
+[0;32mI (197575) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (197575) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (197575) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (197585) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (203745) SENSOR: Raw ADC: 2640[0m
+[0;32mI (203745) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (203745) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (203745) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (203755) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (209915) SENSOR: Raw ADC: 2639[0m
+[0;32mI (209915) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (209915) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (209915) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (209925) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (216085) SENSOR: Raw ADC: 2639[0m
+[0;32mI (216085) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (216085) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (216085) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (216095) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (222255) SENSOR: Raw ADC: 2640[0m
+[0;32mI (222255) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (222255) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (222255) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (222265) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (228435) SENSOR: Raw ADC: 2637[0m
+[0;32mI (228435) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (228435) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (228435) MQTT: Publicado: {"raw":2637,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (228445) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (234615) SENSOR: Raw ADC: 2641[0m
+[0;32mI (234615) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (234615) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (234615) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (234625) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (240785) SENSOR: Raw ADC: 2637[0m
+[0;32mI (240785) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (240785) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (240785) MQTT: Publicado: {"raw":2637,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (240795) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (246955) SENSOR: Raw ADC: 2631[0m
+[0;32mI (246955) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (246955) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (246955) MQTT: Publicado: {"raw":2631,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (246965) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (253125) SENSOR: Raw ADC: 2637[0m
+[0;32mI (253125) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (253125) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (253125) MQTT: Publicado: {"raw":2637,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (253135) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (259295) SENSOR: Raw ADC: 2642[0m
+[0;32mI (259295) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (259295) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (259295) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (259305) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (265465) SENSOR: Raw ADC: 2636[0m
+[0;32mI (265465) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (265465) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (265465) MQTT: Publicado: {"raw":2636,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (265475) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (271635) SENSOR: Raw ADC: 2643[0m
+[0;32mI (271635) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (271635) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (271635) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (271645) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (277805) SENSOR: Raw ADC: 2642[0m
+[0;32mI (277805) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (277805) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (277805) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (277815) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (283975) SENSOR: Raw ADC: 2643[0m
+[0;32mI (283975) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (283975) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (283975) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (283985) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (290145) SENSOR: Raw ADC: 2641[0m
+[0;32mI (290145) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (290145) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (290145) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (290155) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (296315) SENSOR: Raw ADC: 2638[0m
+[0;32mI (296315) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (296315) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (296315) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (296325) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (302485) SENSOR: Raw ADC: 2646[0m
+[0;32mI (302485) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (302485) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (302485) MQTT: Publicado: {"raw":2646,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (302495) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (308655) SENSOR: Raw ADC: 2641[0m
+[0;32mI (308655) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (308655) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (308655) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (308665) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (314835) SENSOR: Raw ADC: 2644[0m
+[0;32mI (314835) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (314835) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (314835) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (314845) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (321005) SENSOR: Raw ADC: 2644[0m
+[0;32mI (321005) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (321005) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (321005) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (321015) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (327175) SENSOR: Raw ADC: 2643[0m
+[0;32mI (327175) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (327175) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (327175) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (327185) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (333345) SENSOR: Raw ADC: 2642[0m
+[0;32mI (333345) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (333345) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (333345) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (333355) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (339515) SENSOR: Raw ADC: 2642[0m
+[0;32mI (339515) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (339515) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (339515) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (339525) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (345685) SENSOR: Raw ADC: 2643[0m
+[0;32mI (345685) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (345685) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (345685) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (345695) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (351855) SENSOR: Raw ADC: 2636[0m
+[0;32mI (351855) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (351855) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (351855) MQTT: Publicado: {"raw":2636,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (351865) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (358025) SENSOR: Raw ADC: 2642[0m
+[0;32mI (358025) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (358025) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (358025) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (358035) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (364195) SENSOR: Raw ADC: 2639[0m
+[0;32mI (364195) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (364195) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (364195) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (364205) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (370365) SENSOR: Raw ADC: 2642[0m
+[0;32mI (370365) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (370365) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (370365) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (370375) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (376535) SENSOR: Raw ADC: 2642[0m
+[0;32mI (376535) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (376535) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (376535) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (376545) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (382705) SENSOR: Raw ADC: 2645[0m
+[0;32mI (382705) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (382705) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (382705) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (382715) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (388875) SENSOR: Raw ADC: 2646[0m
+[0;32mI (388875) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (388875) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (388875) MQTT: Publicado: {"raw":2646,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (388885) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (395045) SENSOR: Raw ADC: 2638[0m
+[0;32mI (395045) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (395045) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (395045) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (395055) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (401215) SENSOR: Raw ADC: 2644[0m
+[0;32mI (401215) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (401215) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (401215) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (401225) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (407385) SENSOR: Raw ADC: 2642[0m
+[0;32mI (407385) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (407385) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (407385) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (407395) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (413555) SENSOR: Raw ADC: 2643[0m
+[0;32mI (413555) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (413555) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (413555) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (413565) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (419725) SENSOR: Raw ADC: 2641[0m
+[0;32mI (419725) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (419725) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (419725) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (419735) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (425895) SENSOR: Raw ADC: 2642[0m
+[0;32mI (425895) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (425895) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (425895) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (425905) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (432065) SENSOR: Raw ADC: 2643[0m
+[0;32mI (432065) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (432065) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (432065) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (432075) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (438235) SENSOR: Raw ADC: 2646[0m
+[0;32mI (438235) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (438235) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (438235) MQTT: Publicado: {"raw":2646,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (438245) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (444405) SENSOR: Raw ADC: 2633[0m
+[0;32mI (444405) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (444405) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (444405) MQTT: Publicado: {"raw":2633,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (444415) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (450575) SENSOR: Raw ADC: 2638[0m
+[0;32mI (450575) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (450575) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (450575) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (450585) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (456745) SENSOR: Raw ADC: 2642[0m
+[0;32mI (456745) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (456745) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (456745) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (456755) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (462915) SENSOR: Raw ADC: 2639[0m
+[0;32mI (462915) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (462915) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (462915) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (462925) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (469085) SENSOR: Raw ADC: 2641[0m
+[0;32mI (469085) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (469085) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (469085) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (469095) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (475255) SENSOR: Raw ADC: 2641[0m
+[0;32mI (475255) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (475255) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (475255) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (475265) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (481425) SENSOR: Raw ADC: 2641[0m
+[0;32mI (481425) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (481425) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (481425) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (481435) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (487595) SENSOR: Raw ADC: 2637[0m
+[0;32mI (487595) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (487595) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (487595) MQTT: Publicado: {"raw":2637,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (487605) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (493765) SENSOR: Raw ADC: 2641[0m
+[0;32mI (493765) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (493765) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (493765) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (493775) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (499935) SENSOR: Raw ADC: 2642[0m
+[0;32mI (499935) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (499935) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (499935) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (499945) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (506105) SENSOR: Raw ADC: 2642[0m
+[0;32mI (506105) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (506105) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (506105) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (506115) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (512275) SENSOR: Raw ADC: 2645[0m
+[0;32mI (512275) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (512275) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (512275) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (512285) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (518445) SENSOR: Raw ADC: 2640[0m
+[0;32mI (518445) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (518445) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (518445) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (518455) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (524615) SENSOR: Raw ADC: 2645[0m
+[0;32mI (524615) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (524615) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (524615) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (524625) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (530785) SENSOR: Raw ADC: 2642[0m
+[0;32mI (530785) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (530785) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (530785) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (530795) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (536955) SENSOR: Raw ADC: 2643[0m
+[0;32mI (536955) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (536955) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (536955) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (536965) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (543125) SENSOR: Raw ADC: 2641[0m
+[0;32mI (543125) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (543125) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (543125) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (543135) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (549295) SENSOR: Raw ADC: 2641[0m
+[0;32mI (549295) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (549295) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (549295) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (549305) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (555465) SENSOR: Raw ADC: 2636[0m
+[0;32mI (555465) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (555465) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (555465) MQTT: Publicado: {"raw":2636,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (555475) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (561635) SENSOR: Raw ADC: 2637[0m
+[0;32mI (561635) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (561635) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (561635) MQTT: Publicado: {"raw":2637,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (561645) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (567805) SENSOR: Raw ADC: 2640[0m
+[0;32mI (567805) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (567805) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (567805) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (567815) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (573975) SENSOR: Raw ADC: 2645[0m
+[0;32mI (573975) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (573975) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (573975) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (573985) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (580145) SENSOR: Raw ADC: 2641[0m
+[0;32mI (580145) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (580145) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (580145) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (580155) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (586315) SENSOR: Raw ADC: 2643[0m
+[0;32mI (586315) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (586315) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (586315) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (586325) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (592495) SENSOR: Raw ADC: 2636[0m
+[0;32mI (592495) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (592495) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (592495) MQTT: Publicado: {"raw":2636,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (592505) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (598665) SENSOR: Raw ADC: 2638[0m
+[0;32mI (598665) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (598665) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (598665) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (598675) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (604835) SENSOR: Raw ADC: 2642[0m
+[0;32mI (604835) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (604835) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (604835) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (604845) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (611005) SENSOR: Raw ADC: 2642[0m
+[0;32mI (611005) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (611005) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (611005) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (611015) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (617175) SENSOR: Raw ADC: 2646[0m
+[0;32mI (617175) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (617175) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (617175) MQTT: Publicado: {"raw":2646,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (617185) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (623345) SENSOR: Raw ADC: 2641[0m
+[0;32mI (623345) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (623345) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (623345) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (623355) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (629515) SENSOR: Raw ADC: 2640[0m
+[0;32mI (629515) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (629515) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (629515) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (629525) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (635685) SENSOR: Raw ADC: 2644[0m
+[0;32mI (635685) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (635685) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (635685) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (635695) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (641855) SENSOR: Raw ADC: 2641[0m
+[0;32mI (641855) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (641855) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (641855) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (641865) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (648025) SENSOR: Raw ADC: 2641[0m
+[0;32mI (648025) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (648025) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (648025) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (648035) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (654195) SENSOR: Raw ADC: 2643[0m
+[0;32mI (654195) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (654195) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (654195) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (654205) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (660365) SENSOR: Raw ADC: 2644[0m
+[0;32mI (660365) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (660365) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (660365) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (660375) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (666535) SENSOR: Raw ADC: 2640[0m
+[0;32mI (666535) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (666535) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (666535) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (666545) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (672705) SENSOR: Raw ADC: 2642[0m
+[0;32mI (672705) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (672705) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (672705) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (672715) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (678875) SENSOR: Raw ADC: 2645[0m
+[0;32mI (678875) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (678875) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (678875) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (678885) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (685055) SENSOR: Raw ADC: 2646[0m
+[0;32mI (685055) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (685055) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (685055) MQTT: Publicado: {"raw":2646,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (685065) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (691225) SENSOR: Raw ADC: 2632[0m
+[0;32mI (691225) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (691225) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (691225) MQTT: Publicado: {"raw":2632,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (691235) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (697395) SENSOR: Raw ADC: 2641[0m
+[0;32mI (697395) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (697395) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (697395) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (697405) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (703565) SENSOR: Raw ADC: 2642[0m
+[0;32mI (703565) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (703565) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (703565) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (703575) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (709735) SENSOR: Raw ADC: 2645[0m
+[0;32mI (709735) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (709735) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (709735) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (709745) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (715905) SENSOR: Raw ADC: 2644[0m
+[0;32mI (715905) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (715905) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (715905) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (715915) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (722075) SENSOR: Raw ADC: 2644[0m
+[0;32mI (722075) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (722075) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (722075) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (722085) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (728245) SENSOR: Raw ADC: 2638[0m
+[0;32mI (728245) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (728245) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (728245) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (728255) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (734415) SENSOR: Raw ADC: 2642[0m
+[0;32mI (734415) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (734415) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (734415) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (734425) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (740585) SENSOR: Raw ADC: 2640[0m
+[0;32mI (740585) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (740585) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (740585) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (740595) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (746755) SENSOR: Raw ADC: 2643[0m
+[0;32mI (746755) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (746755) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (746755) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (746765) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (752925) SENSOR: Raw ADC: 2645[0m
+[0;32mI (752925) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (752925) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (752925) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (752935) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (759095) SENSOR: Raw ADC: 2642[0m
+[0;32mI (759095) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (759095) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (759095) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (759105) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (765265) SENSOR: Raw ADC: 2643[0m
+[0;32mI (765265) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (765265) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (765265) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (765275) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (771435) SENSOR: Raw ADC: 2644[0m
+[0;32mI (771435) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (771435) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (771435) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (771445) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (777605) SENSOR: Raw ADC: 2644[0m
+[0;32mI (777605) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (777605) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (777605) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (777615) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (783775) SENSOR: Raw ADC: 2644[0m
+[0;32mI (783775) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (783775) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (783775) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (783785) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (789945) SENSOR: Raw ADC: 2642[0m
+[0;32mI (789945) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (789945) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (789945) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (789955) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (796115) SENSOR: Raw ADC: 2643[0m
+[0;32mI (796115) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (796115) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (796115) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (796125) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (802285) SENSOR: Raw ADC: 2641[0m
+[0;32mI (802285) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (802285) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (802285) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (802295) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (808455) SENSOR: Raw ADC: 2641[0m
+[0;32mI (808455) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (808455) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (808455) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (808465) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (814625) SENSOR: Raw ADC: 2638[0m
+[0;32mI (814625) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (814625) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (814625) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (814635) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (820795) SENSOR: Raw ADC: 2638[0m
+[0;32mI (820795) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (820795) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (820795) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (820805) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (826965) SENSOR: Raw ADC: 2640[0m
+[0;32mI (826965) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (826965) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (826965) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (826975) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (833145) SENSOR: Raw ADC: 2639[0m
+[0;32mI (833145) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (833145) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (833145) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (833155) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (839315) SENSOR: Raw ADC: 2643[0m
+[0;32mI (839315) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (839315) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (839315) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (839325) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (845485) SENSOR: Raw ADC: 2631[0m
+[0;32mI (845485) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (845485) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (845485) MQTT: Publicado: {"raw":2631,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (845495) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (851655) SENSOR: Raw ADC: 2638[0m
+[0;32mI (851655) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (851655) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (851665) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (851665) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (857825) SENSOR: Raw ADC: 2641[0m
+[0;32mI (857825) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (857825) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (857825) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (857835) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (863995) SENSOR: Raw ADC: 2637[0m
+[0;32mI (863995) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (863995) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (863995) MQTT: Publicado: {"raw":2637,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (864005) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (870165) SENSOR: Raw ADC: 2640[0m
+[0;32mI (870165) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (870165) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (870165) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (870175) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (876335) SENSOR: Raw ADC: 2639[0m
+[0;32mI (876335) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (876335) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (876335) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (876345) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (882505) SENSOR: Raw ADC: 2642[0m
+[0;32mI (882505) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (882505) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (882505) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (882515) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (888675) SENSOR: Raw ADC: 2641[0m
+[0;32mI (888675) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (888675) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (888675) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (888685) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (894845) SENSOR: Raw ADC: 2638[0m
+[0;32mI (894845) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (894845) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (894845) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (894855) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (901015) SENSOR: Raw ADC: 2641[0m
+[0;32mI (901015) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (901015) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (901015) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (901025) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (907185) SENSOR: Raw ADC: 2641[0m
+[0;32mI (907185) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (907185) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (907185) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (907195) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (913355) SENSOR: Raw ADC: 2638[0m
+[0;32mI (913355) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (913355) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (913355) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (913365) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (919535) SENSOR: Raw ADC: 2643[0m
+[0;32mI (919535) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (919535) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (919535) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (919545) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (925705) SENSOR: Raw ADC: 2642[0m
+[0;32mI (925705) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (925705) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (925705) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (925715) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (931875) SENSOR: Raw ADC: 2638[0m
+[0;32mI (931875) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (931875) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (931875) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (931885) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (938045) SENSOR: Raw ADC: 2633[0m
+[0;32mI (938045) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (938045) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (938045) MQTT: Publicado: {"raw":2633,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (938055) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (944215) SENSOR: Raw ADC: 2642[0m
+[0;32mI (944215) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (944215) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (944215) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (944225) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (950385) SENSOR: Raw ADC: 2644[0m
+[0;32mI (950385) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (950385) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (950385) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (950395) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (956555) SENSOR: Raw ADC: 2638[0m
+[0;32mI (956555) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (956555) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (956555) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (956565) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (962725) SENSOR: Raw ADC: 2638[0m
+[0;32mI (962725) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (962725) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (962725) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (962735) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (968895) SENSOR: Raw ADC: 2640[0m
+[0;32mI (968895) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (968895) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (968895) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (968905) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (975065) SENSOR: Raw ADC: 2636[0m
+[0;32mI (975065) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (975065) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (975065) MQTT: Publicado: {"raw":2636,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (975075) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (981235) SENSOR: Raw ADC: 2638[0m
+[0;32mI (981235) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (981235) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (981235) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (981245) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (987405) SENSOR: Raw ADC: 2641[0m
+[0;32mI (987405) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (987405) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (987405) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (987415) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (993575) SENSOR: Raw ADC: 2638[0m
+[0;32mI (993575) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (993575) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (993575) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (993585) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (999745) SENSOR: Raw ADC: 2641[0m
+[0;32mI (999745) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (999745) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (999745) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (999755) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1005915) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1005915) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1005915) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1005915) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1005925) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1012095) SENSOR: Raw ADC: 2645[0m
+[0;32mI (1012095) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1012095) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1012095) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1012105) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1018265) SENSOR: Raw ADC: 2630[0m
+[0;32mI (1018265) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1018265) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1018265) MQTT: Publicado: {"raw":2630,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1018275) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1024435) SENSOR: Raw ADC: 2637[0m
+[0;32mI (1024435) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1024435) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1024435) MQTT: Publicado: {"raw":2637,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1024445) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1030605) SENSOR: Raw ADC: 2645[0m
+[0;32mI (1030605) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1030605) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1030605) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1030615) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1036775) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1036775) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1036775) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1036775) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1036785) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1042945) SENSOR: Raw ADC: 2639[0m
+[0;32mI (1042945) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1042945) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1042945) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1042955) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1049115) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1049115) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1049115) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1049115) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1049125) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1055285) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1055285) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1055285) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1055285) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1055295) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1061455) SENSOR: Raw ADC: 2646[0m
+[0;32mI (1061455) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1061455) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1061455) MQTT: Publicado: {"raw":2646,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1061465) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1067625) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1067625) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1067625) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1067625) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1067635) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1073805) SENSOR: Raw ADC: 2639[0m
+[0;32mI (1073805) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1073805) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1073805) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1073815) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1079975) SENSOR: Raw ADC: 2636[0m
+[0;32mI (1079975) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1079975) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1079975) MQTT: Publicado: {"raw":2636,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1079985) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1086145) SENSOR: Raw ADC: 2651[0m
+[0;32mI (1086145) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1086145) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1086145) MQTT: Publicado: {"raw":2651,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1086155) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1092315) SENSOR: Raw ADC: 2640[0m
+[0;32mI (1092315) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1092315) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1092315) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1092325) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1098485) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1098485) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1098485) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1098485) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1098495) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1104655) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1104655) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1104655) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1104655) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1104665) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1110825) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1110825) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1110825) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1110825) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1110835) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1116995) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1116995) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1116995) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1116995) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1117005) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1123175) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1123175) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1123175) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1123175) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1123185) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1129345) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1129345) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1129345) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1129345) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1129355) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1135515) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1135515) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1135515) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1135515) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1135525) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1141685) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1141685) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1141685) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1141685) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1141695) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1147855) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1147855) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1147855) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1147855) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1147865) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1154025) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1154025) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1154025) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1154025) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1154035) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1160195) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1160195) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1160195) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1160195) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1160205) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1166365) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1166365) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1166365) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1166365) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1166375) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1172535) SENSOR: Raw ADC: 2632[0m
+[0;32mI (1172535) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1172535) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1172535) MQTT: Publicado: {"raw":2632,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1172545) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1178705) SENSOR: Raw ADC: 2645[0m
+[0;32mI (1178705) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1178705) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1178705) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1178715) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1184875) SENSOR: Raw ADC: 2645[0m
+[0;32mI (1184875) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1184875) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1184875) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1184885) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1191045) SENSOR: Raw ADC: 2634[0m
+[0;32mI (1191045) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1191045) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1191045) MQTT: Publicado: {"raw":2634,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1191055) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1197215) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1197215) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1197215) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1197215) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1197225) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1203385) SENSOR: Raw ADC: 2645[0m
+[0;32mI (1203385) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1203385) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1203385) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1203395) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1209555) SENSOR: Raw ADC: 2640[0m
+[0;32mI (1209555) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1209555) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1209555) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1209565) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1215725) SENSOR: Raw ADC: 2633[0m
+[0;32mI (1215725) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1215725) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1215725) MQTT: Publicado: {"raw":2633,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1215735) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1221895) SENSOR: Raw ADC: 2638[0m
+[0;32mI (1221895) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1221895) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1221895) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1221905) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1228065) SENSOR: Raw ADC: 2640[0m
+[0;32mI (1228065) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1228065) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1228065) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1228075) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1234245) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1234245) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1234245) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1234245) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1234255) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1240415) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1240415) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1240415) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1240415) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1240425) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1246585) SENSOR: Raw ADC: 2646[0m
+[0;32mI (1246585) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1246585) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1246585) MQTT: Publicado: {"raw":2646,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1246595) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1252755) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1252755) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1252755) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1252765) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1252765) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1258925) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1258925) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1258925) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1258925) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1258935) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1265095) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1265095) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1265095) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1265095) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1265105) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1271265) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1271265) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1271265) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1271265) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1271275) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1277435) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1277435) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1277435) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1277435) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1277445) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1283605) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1283605) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1283605) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1283605) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1283615) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1289775) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1289775) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1289775) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1289775) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1289785) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1295945) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1295945) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1295945) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1295945) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1295955) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1302125) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1302125) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1302125) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1302125) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1302135) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1308295) SENSOR: Raw ADC: 2639[0m
+[0;32mI (1308295) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1308295) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1308295) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1308305) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1314465) SENSOR: Raw ADC: 2645[0m
+[0;32mI (1314465) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1314465) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1314465) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1314475) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1320635) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1320635) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1320635) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1320635) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1320645) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1326815) SENSOR: Raw ADC: 2638[0m
+[0;32mI (1326815) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1326815) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1326815) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1326825) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1332985) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1332985) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1332985) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1332985) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1332995) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1339155) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1339155) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1339155) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1339155) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1339165) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1345335) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1345335) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1345335) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1345335) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1345345) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1351505) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1351505) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1351505) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1351505) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1351515) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1357675) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1357675) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1357675) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1357675) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1357685) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1363845) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1363845) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1363845) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1363845) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1363855) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1370015) SENSOR: Raw ADC: 2646[0m
+[0;32mI (1370015) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1370015) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1370015) MQTT: Publicado: {"raw":2646,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1370025) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1376185) SENSOR: Raw ADC: 2638[0m
+[0;32mI (1376185) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1376185) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1376185) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1376195) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1382355) SENSOR: Raw ADC: 2640[0m
+[0;32mI (1382355) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1382355) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1382355) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1382365) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1388525) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1388525) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1388525) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1388525) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1388535) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1394705) SENSOR: Raw ADC: 2640[0m
+[0;32mI (1394705) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1394705) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1394705) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1394715) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1400875) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1400875) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1400875) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1400875) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1400885) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1407045) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1407045) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1407045) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1407045) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1407055) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1413215) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1413215) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1413215) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1413215) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1413225) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1419395) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1419395) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1419395) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1419395) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1419405) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1425565) SENSOR: Raw ADC: 2645[0m
+[0;32mI (1425565) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1425565) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1425565) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1425575) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1431735) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1431735) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1431735) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1431735) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1431745) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1437905) SENSOR: Raw ADC: 2630[0m
+[0;32mI (1437905) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1437905) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1437905) MQTT: Publicado: {"raw":2630,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1437915) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1444075) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1444075) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1444075) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1444075) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1444085) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1450245) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1450245) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1450245) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1450245) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1450255) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1456415) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1456415) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1456415) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1456415) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1456425) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1462595) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1462595) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1462595) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1462595) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1462605) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1468765) SENSOR: Raw ADC: 2636[0m
+[0;32mI (1468765) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1468765) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1468765) MQTT: Publicado: {"raw":2636,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1468775) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1474935) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1474935) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1474935) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1474935) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1474945) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1481105) SENSOR: Raw ADC: 2638[0m
+[0;32mI (1481105) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1481105) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1481105) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1481115) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1487275) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1487275) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1487275) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1487275) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1487285) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1493445) SENSOR: Raw ADC: 2640[0m
+[0;32mI (1493445) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1493445) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1493445) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1493455) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1499615) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1499615) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1499615) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1499615) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1499625) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1505785) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1505785) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1505785) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1505785) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1505795) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1511955) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1511955) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1511955) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1511955) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1511965) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1518125) SENSOR: Raw ADC: 2645[0m
+[0;32mI (1518125) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1518125) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1518125) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1518135) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1524295) SENSOR: Raw ADC: 2645[0m
+[0;32mI (1524295) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1524295) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1524295) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1524305) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1530465) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1530465) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1530465) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1530465) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1530475) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1536635) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1536635) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1536635) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1536635) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1536645) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1542805) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1542805) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1542805) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1542805) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1542815) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1548975) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1548975) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1548975) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1548975) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1548985) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1555145) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1555145) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1555145) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1555145) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1555155) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1561315) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1561315) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1561315) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1561315) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1561325) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1567485) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1567485) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1567485) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1567485) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1567495) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1573655) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1573655) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1573655) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1573655) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1573665) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1579825) SENSOR: Raw ADC: 2639[0m
+[0;32mI (1579825) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1579825) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1579825) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1579835) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1585995) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1585995) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1585995) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1585995) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1586005) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1592165) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1592165) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1592165) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1592165) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1592175) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1598335) SENSOR: Raw ADC: 2639[0m
+[0;32mI (1598335) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1598335) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1598335) MQTT: Publicado: {"raw":2639,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1598345) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1604505) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1604505) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1604505) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1604505) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1604515) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1610675) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1610675) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1610675) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1610675) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1610685) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1616845) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1616845) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1616845) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1616845) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1616855) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1623015) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1623015) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1623015) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1623015) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1623025) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1629185) SENSOR: Raw ADC: 2637[0m
+[0;32mI (1629185) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1629185) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1629185) MQTT: Publicado: {"raw":2637,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1629195) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1635355) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1635355) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1635355) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1635355) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1635365) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1641525) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1641525) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1641525) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1641525) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1641535) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1647705) SENSOR: Raw ADC: 2640[0m
+[0;32mI (1647705) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1647705) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1647705) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1647715) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1653875) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1653875) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1653875) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1653875) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1653885) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1660045) SENSOR: Raw ADC: 2635[0m
+[0;32mI (1660045) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1660045) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1660045) MQTT: Publicado: {"raw":2635,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1660055) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1666215) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1666215) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1666215) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1666215) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1666225) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1672385) SENSOR: Raw ADC: 2646[0m
+[0;32mI (1672385) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1672385) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1672385) MQTT: Publicado: {"raw":2646,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1672395) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1678555) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1678555) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1678555) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1678555) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1678565) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1684725) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1684725) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1684725) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1684725) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1684735) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1690895) SENSOR: Raw ADC: 2638[0m
+[0;32mI (1690895) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1690895) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1690895) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1690905) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1697065) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1697065) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1697065) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1697065) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1697075) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1703235) SENSOR: Raw ADC: 2640[0m
+[0;32mI (1703235) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1703235) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1703235) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1703245) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1709405) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1709405) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1709405) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1709405) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1709415) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1715575) SENSOR: Raw ADC: 2644[0m
+[0;32mI (1715575) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1715575) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1715575) MQTT: Publicado: {"raw":2644,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1715585) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1721745) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1721745) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1721745) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1721745) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1721755) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1727915) SENSOR: Raw ADC: 2645[0m
+[0;32mI (1727915) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1727915) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1727915) MQTT: Publicado: {"raw":2645,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1727925) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1734095) SENSOR: Raw ADC: 2640[0m
+[0;32mI (1734095) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1734095) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1734095) MQTT: Publicado: {"raw":2640,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1734105) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1740265) SENSOR: Raw ADC: 2646[0m
+[0;32mI (1740265) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1740265) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1740265) MQTT: Publicado: {"raw":2646,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1740275) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1746435) SENSOR: Raw ADC: 2642[0m
+[0;32mI (1746435) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1746435) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1746435) MQTT: Publicado: {"raw":2642,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1746445) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1752605) SENSOR: Raw ADC: 2637[0m
+[0;32mI (1752605) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1752605) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1752605) MQTT: Publicado: {"raw":2637,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1752615) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1758775) SENSOR: Raw ADC: 2641[0m
+[0;32mI (1758775) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1758775) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1758775) MQTT: Publicado: {"raw":2641,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1758785) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1764945) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1764945) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1764945) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1764945) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1764955) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1771115) SENSOR: Raw ADC: 2638[0m
+[0;32mI (1771115) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1771115) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1771115) MQTT: Publicado: {"raw":2638,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1771125) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1777285) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1777285) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1777285) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1777285) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1777295) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1783455) SENSOR: Raw ADC: 2637[0m
+[0;32mI (1783455) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1783455) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1783455) MQTT: Publicado: {"raw":2637,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1783465) WAMR_IRRIGADOR: Solo seco — ativando irrigação.[0m
+[0;32mI (1789625) SENSOR: Raw ADC: 2643[0m
+[0;32mI (1789625) WASM_LOG: Umidade = [0%] [--------------------][0m
+[0;32mI (1789625) WAMR_IRRIGADOR: WASM → pct=0% irrigar=1[0m
+[0;32mI (1789625) MQTT: Publicado: {"raw":2643,"pct":0,"irrigar":1,"seco":2600,"molhado":1100,"limiar":1700}[0m
+[0;33mW (1789635) WAMR_IRRIGADOR: Solo seco — ati

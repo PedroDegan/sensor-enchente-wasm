@@ -1,17 +1,24 @@
 // main.c — Host ESP-IDF
 // O loop de controle, leitura de sensor, atuação e MQTT ficam aqui.
 // O WASM guest é chamado como uma função pura de processamento.
+//
+// DEEP SLEEP: cada wakeup executa UM ciclo completo e dorme.
+// Calibração persiste em RTC memory entre sleeps.
+// Timestamps de benchmark incluídos no payload MQTT.
 
 #include <stdio.h>
 #include <string.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "freertos/event_groups.h"
 #include "wasm_export.h"
 #include "bh_platform.h"
 #include "guest.h"
 #include "driver/gpio.h"
 #include "esp_adc/adc_oneshot.h"
 #include "esp_log.h"
+#include "esp_sleep.h"
+#include "esp_timer.h"
 
 #include "esp_wifi.h"
 #include "esp_event.h"
@@ -20,6 +27,12 @@
 #include "mdns.h"
 
 #include "cJSON.h"
+#include <pthread.h>
+
+// ============================================================
+// DEEP SLEEP — intervalo entre ciclos
+// ============================================================
+#define DEEP_SLEEP_US  (10ULL * 60 * 1000000)   // 10 minutos
 
 // ============================================================
 // CONFIG WIFI
@@ -29,14 +42,28 @@
 #define WIFI_SSID_2  "Preguica"
 #define WIFI_PASS_2  "$GuiGiPe14"
 
+#define WIFI_TIMEOUT_MS  15000   // 15 s máximo esperando IP
+
 static int s_retry_num = 0;
 static bool usando_backup = false;
+
+// Event group para sincronizar WiFi
+static EventGroupHandle_t s_wifi_event_group;
+#define WIFI_CONNECTED_BIT BIT0
 
 // ============================================================
 // CONFIG MQTT
 // ============================================================
 #define MQTT_BROKER_URI "mqtt://192.168.0.122"
 static esp_mqtt_client_handle_t mqtt_client = NULL;
+
+// Event group para sincronizar MQTT connect
+static EventGroupHandle_t s_mqtt_event_group;
+#define MQTT_CONNECTED_BIT BIT0
+
+// Sinaliza fim do ciclo WASM (pthread → app_main)
+static EventGroupHandle_t s_cycle_event_group;
+#define CYCLE_DONE_BIT BIT0
 
 // ============================================================
 // PINOS E ADC
@@ -51,11 +78,24 @@ static adc_oneshot_unit_handle_t adc1_handle = NULL;
 #define LOG_TAG "WAMR_IRRIGADOR"
 
 // ============================================================
-// CALIBRAÇÃO (atualizável via MQTT)
+// CALIBRAÇÃO — persiste em RTC memory entre deep sleeps
+// Reiniciada apenas em power-on / reset manual.
 // ============================================================
-volatile int g_adc_seco    = 2600;
-volatile int g_adc_molhado = 1100;
-volatile int g_limiar_seco = 1700;
+RTC_DATA_ATTR static int rtc_adc_seco    = 2600;
+RTC_DATA_ATTR static int rtc_adc_molhado = 1100;
+RTC_DATA_ATTR static int rtc_limiar_seco = 1700;
+RTC_DATA_ATTR static uint32_t rtc_ciclo  = 0;   // contador de ciclos
+
+// ============================================================
+// TIMESTAMPS DE BENCHMARK (em microssegundos, via esp_timer)
+// Convertidos para ms no payload.
+// ============================================================
+static int64_t t_boot_start_us  = 0;  // início de app_main
+static int64_t t_wifi_ready_us  = 0;  // IP obtido
+static int64_t t_wasm_start_us  = 0;  // antes de wasm_runtime_call_wasm
+static int64_t t_wasm_end_us    = 0;  // após wasm_runtime_call_wasm
+static int64_t t_mqtt_start_us  = 0;  // antes de esp_mqtt_client_publish
+static int64_t t_mqtt_end_us    = 0;  // após esp_mqtt_client_publish
 
 // ============================================================
 // WIFI
@@ -80,8 +120,11 @@ static void event_handler(void *arg, esp_event_base_t event_base,
             ESP_LOGE("WIFI", "Ambas as redes falharam.");
         }
     } else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP) {
+        t_wifi_ready_us = esp_timer_get_time();   // <-- timestamp WiFi pronto
         s_retry_num = 0;
-        ESP_LOGI("WIFI", "Conectado!");
+        ESP_LOGI("WIFI", "Conectado! t_wifi=%.1f ms",
+                 (t_wifi_ready_us - t_boot_start_us) / 1000.0);
+        xEventGroupSetBits(s_wifi_event_group, WIFI_CONNECTED_BIT);
     }
 }
 
@@ -109,8 +152,9 @@ static void mqtt_event_handler(void *handler_args, esp_event_base_t base,
     esp_mqtt_event_handle_t event = event_data;
     switch ((esp_mqtt_event_id_t)event_id) {
         case MQTT_EVENT_CONNECTED:
+            xEventGroupSetBits(s_mqtt_event_group, MQTT_CONNECTED_BIT);
             esp_mqtt_client_subscribe(mqtt_client, "ic/esp32/config", 1);
-            ESP_LOGI("MQTT", "Inscrito em ic/esp32/config");
+            ESP_LOGI("MQTT", "Conectado e inscrito em ic/esp32/config");
             break;
 
         case MQTT_EVENT_DATA:
@@ -120,11 +164,12 @@ static void mqtt_event_handler(void *handler_args, esp_event_base_t base,
                     cJSON *seco    = cJSON_GetObjectItem(json, "seco");
                     cJSON *molhado = cJSON_GetObjectItem(json, "molhado");
                     cJSON *limiar  = cJSON_GetObjectItem(json, "limiar");
-                    if (seco)    g_adc_seco    = seco->valueint;
-                    if (molhado) g_adc_molhado = molhado->valueint;
-                    if (limiar)  g_limiar_seco = limiar->valueint;
-                    ESP_LOGW("CONFIG", "Atualizado: seco=%d molhado=%d limiar=%d",
-                             g_adc_seco, g_adc_molhado, g_limiar_seco);
+                    // Atualiza RTC memory — persiste nos próximos sleeps
+                    if (seco)    rtc_adc_seco    = seco->valueint;
+                    if (molhado) rtc_adc_molhado = molhado->valueint;
+                    if (limiar)  rtc_limiar_seco = limiar->valueint;
+                    ESP_LOGW("CONFIG", "Atualizado (RTC): seco=%d molhado=%d limiar=%d",
+                             rtc_adc_seco, rtc_adc_molhado, rtc_limiar_seco);
                     cJSON_Delete(json);
                 }
             }
@@ -133,18 +178,16 @@ static void mqtt_event_handler(void *handler_args, esp_event_base_t base,
     }
 }
 
-static void mqtt_start(void) {
+static bool mqtt_start(void) {
     esp_err_t err = mdns_init();
     if (err) {
         ESP_LOGE("mDNS", "Falha: %d", err);
-        return;
     }
 
     struct esp_ip4_addr addr = { .addr = 0 };
     int timeout = 0;
-    while (addr.addr == 0 && timeout < 10) {
-        mdns_query_a("raspberrypi", 2000, &addr);
-        if (addr.addr == 0) vTaskDelay(pdMS_TO_TICKS(1000));
+    while (addr.addr == 0 && timeout < 5) {
+        mdns_query_a("raspberrypi", 1000, &addr);
         timeout++;
     }
 
@@ -161,11 +204,15 @@ static void mqtt_start(void) {
     mqtt_client = esp_mqtt_client_init(&mqtt_cfg);
     esp_mqtt_client_register_event(mqtt_client, ESP_EVENT_ANY_ID, mqtt_event_handler, NULL);
     esp_mqtt_client_start(mqtt_client);
+
+    // Aguarda conexão MQTT (máx 5 s)
+    EventBits_t bits = xEventGroupWaitBits(s_mqtt_event_group, MQTT_CONNECTED_BIT,
+                                           false, true, pdMS_TO_TICKS(5000));
+    return (bits & MQTT_CONNECTED_BIT) != 0;
 }
 
 // ============================================================
 // HOST FUNCTIONS expostas ao WASM
-// (apenas log — sensor, atuação e MQTT ficam no host)
 // ============================================================
 static void host_log_int(wasm_exec_env_t exec_env, int32_t value) {
     char bar[21];
@@ -207,7 +254,6 @@ static void init_hardware(void) {
     adc_oneshot_config_channel(adc1_handle, MOISTURE_ADC_CHAN, &config);
 }
 
-// Lê sensor com oversampling (16 amostras)
 static int read_sensor_raw(void) {
     int sum = 0, raw = 0;
     for (int i = 0; i < 16; i++) {
@@ -221,10 +267,11 @@ static int read_sensor_raw(void) {
 }
 
 // ============================================================
-// IWASM TASK — loop de controle com chamada ao WASM
+// CICLO ÚNICO — deve rodar dentro de uma pthread (requisito WAMR)
 // ============================================================
-void *iwasm_main(void *arg) {
+static void *run_cycle_thread(void *arg) {
 
+    // --- Inicializa WASM runtime ---
     uint8_t *wasm_buf = os_malloc(guest_wasm_len);
     memcpy(wasm_buf, guest_wasm, guest_wasm_len);
 
@@ -246,102 +293,161 @@ void *iwasm_main(void *arg) {
                                                        error_buf, sizeof(error_buf));
     wasm_exec_env_t exec_env = wasm_runtime_create_exec_env(inst, 4 * 1024);
 
-    // Resolve a função exportada pelo guest
     wasm_function_inst_t fn_process = wasm_runtime_lookup_function(inst, "process");
     if (!fn_process) {
         ESP_LOGE(LOG_TAG, "Função 'process' não encontrada no módulo WASM!");
+        xEventGroupSetBits(s_cycle_event_group, CYCLE_DONE_BIT);
         return NULL;
     }
 
-    ESP_LOGI(LOG_TAG, "WASM runtime pronto. Iniciando loop de controle.");
-    //mqtt_publish_str("ic/esp32/status", "Sistema iniciado");
+    // 1. Ler sensor
+    int raw     = read_sensor_raw();
+    int seco    = rtc_adc_seco;
+    int molhado = rtc_adc_molhado;
+    int limiar  = rtc_limiar_seco;
 
-    while (1) {
-        // 1. Ler sensor no host
-        int raw = read_sensor_raw();
+    // 2. Chamar WASM com timestamp
+    uint32_t wasm_args[4] = {
+        (uint32_t)raw, (uint32_t)seco,
+        (uint32_t)molhado, (uint32_t)limiar
+    };
 
-        // 2. Snapshot thread-safe dos parâmetros de calibração
-        int seco    = g_adc_seco;
-        int molhado = g_adc_molhado;
-        int limiar  = g_limiar_seco;
+    t_wasm_start_us = esp_timer_get_time();
+    bool wasm_ok = wasm_runtime_call_wasm(exec_env, fn_process, 4, wasm_args);
+    t_wasm_end_us   = esp_timer_get_time();
 
-        // 3. Chamar process() no WASM guest
-        //    Argumentos: raw_adc, adc_seco, adc_molhado, limiar
-        uint32_t wasm_args[4] = {
-            (uint32_t)raw,
-            (uint32_t)seco,
-            (uint32_t)molhado,
-            (uint32_t)limiar
-        };
-        if (!wasm_runtime_call_wasm(exec_env, fn_process, 4, wasm_args)) {
-            ESP_LOGE(LOG_TAG, "Erro ao chamar process(): %s",
-                     wasm_runtime_get_exception(inst));
-            wasm_runtime_clear_exception(inst);
-            vTaskDelay(pdMS_TO_TICKS(3000));
-            continue;
-        }
-
-        // 4. Desempacotar resultado
-        int result  = (int)wasm_args[0];
-        int pct     = result & 0xFF;
-        int irrigar = (result >> 8) & 0x1;
-
-        ESP_LOGI(LOG_TAG, "WASM → pct=%d%% irrigar=%d", pct, irrigar);
-
-        // 5. Montar JSON no host com cJSON
-        cJSON *payload = cJSON_CreateObject();
-        cJSON_AddNumberToObject(payload, "raw",     raw);
-        cJSON_AddNumberToObject(payload, "pct",     pct);
-        cJSON_AddNumberToObject(payload, "irrigar", irrigar);
-        cJSON_AddNumberToObject(payload, "seco",    seco);
-        cJSON_AddNumberToObject(payload, "molhado", molhado);
-        cJSON_AddNumberToObject(payload, "limiar",  limiar);
-        char *json_str = cJSON_PrintUnformatted(payload);
-        cJSON_Delete(payload);
-
-        if (json_str) {
-            esp_mqtt_client_publish(mqtt_client, "ic/esp32/data", json_str, 0, 1, 0);
-            ESP_LOGI("MQTT", "Publicado: %s", json_str);
-            cJSON_free(json_str);
-        }
-
-        // 6. Atuar com base no resultado do WASM
-        if (irrigar) {
-            ESP_LOGW(LOG_TAG, "Solo seco — ativando irrigação.");
-            gpio_set_level(LED_RED,   1);
-            gpio_set_level(LED_GREEN, 0);
-            gpio_set_level(RELAY_GPIO, 1);
-            esp_mqtt_client_publish(mqtt_client, "ic/esp32/status", "irrigando", 0, 1, 0);
-            vTaskDelay(pdMS_TO_TICKS(3000));
-            gpio_set_level(RELAY_GPIO, 0);
-            esp_mqtt_client_publish(mqtt_client, "ic/esp32/status", "rega finalizada", 0, 1, 0);
-        } else {
-            ESP_LOGI(LOG_TAG, "Solo OK.");
-            gpio_set_level(LED_RED,   0);
-            gpio_set_level(LED_GREEN, 1);
-            gpio_set_level(RELAY_GPIO, 0);
-            esp_mqtt_client_publish(mqtt_client, "ic/esp32/status", "solo ok", 0, 1, 0);
-        }
-
-        vTaskDelay(pdMS_TO_TICKS(3000));
+    if (!wasm_ok) {
+        ESP_LOGE(LOG_TAG, "Erro ao chamar process(): %s",
+                 wasm_runtime_get_exception(inst));
+        wasm_runtime_clear_exception(inst);
+        xEventGroupSetBits(s_cycle_event_group, CYCLE_DONE_BIT);
+        return NULL;
     }
 
+    // 3. Desempacotar resultado
+    int result  = (int)wasm_args[0];
+    int pct     = result & 0xFF;
+    int irrigar = (result >> 8) & 0x1;
+
+    ESP_LOGI(LOG_TAG, "WASM → pct=%d%% irrigar=%d", pct, irrigar);
+
+    // 4. Calcular timestamps em ms para o payload
+    float t_boot_wifi_ms = (t_wifi_ready_us  - t_boot_start_us) / 1000.0f;
+    float t_wasm_ms      = (t_wasm_end_us    - t_wasm_start_us) / 1000.0f;
+
+    // 5. Montar JSON com timestamps de benchmark
+    cJSON *payload = cJSON_CreateObject();
+    cJSON_AddNumberToObject(payload, "raw",            raw);
+    cJSON_AddNumberToObject(payload, "pct",            pct);
+    cJSON_AddNumberToObject(payload, "irrigar",        irrigar);
+    cJSON_AddNumberToObject(payload, "seco",           seco);
+    cJSON_AddNumberToObject(payload, "molhado",        molhado);
+    cJSON_AddNumberToObject(payload, "limiar",         limiar);
+    cJSON_AddNumberToObject(payload, "ciclo",          rtc_ciclo);
+    // Timestamps de benchmark
+    cJSON_AddNumberToObject(payload, "t_boot_wifi_ms", (int)(t_boot_wifi_ms * 10) / 10.0f);
+    cJSON_AddNumberToObject(payload, "t_wasm_ms",      (int)(t_wasm_ms      * 10000) / 10000.0f);
+
+    char *json_str = cJSON_PrintUnformatted(payload);
+    cJSON_Delete(payload);
+
+    if (json_str) {
+        t_mqtt_start_us = esp_timer_get_time();
+        esp_mqtt_client_publish(mqtt_client, "ic/esp32/data", json_str, 0, 1, 0);
+        t_mqtt_end_us   = esp_timer_get_time();
+
+        float t_mqtt_ms = (t_mqtt_end_us - t_mqtt_start_us) / 1000.0f;
+        ESP_LOGI("MQTT", "Publicado (%.2f ms): %s", t_mqtt_ms, json_str);
+        cJSON_free(json_str);
+    }
+
+    // 6. Atuar
+    if (irrigar) {
+        ESP_LOGW(LOG_TAG, "Solo seco — ativando irrigação.");
+        gpio_set_level(LED_RED,    1);
+        gpio_set_level(LED_GREEN,  0);
+        gpio_set_level(RELAY_GPIO, 1);
+        esp_mqtt_client_publish(mqtt_client, "ic/esp32/status", "irrigando", 0, 0, 0);
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        gpio_set_level(RELAY_GPIO, 0);
+        esp_mqtt_client_publish(mqtt_client, "ic/esp32/status", "rega finalizada", 0, 0, 0);
+    } else {
+        ESP_LOGI(LOG_TAG, "Solo OK.");
+        gpio_set_level(LED_RED,    0);
+        gpio_set_level(LED_GREEN,  1);
+        gpio_set_level(RELAY_GPIO, 0);
+        esp_mqtt_client_publish(mqtt_client, "ic/esp32/status", "solo ok", 0, 0, 0);
+    }
+
+    // Garante que os publishes saíram antes do sleep
+    vTaskDelay(pdMS_TO_TICKS(500));
+
+    // Desliga LEDs antes de dormir
+    gpio_set_level(LED_RED,   0);
+    gpio_set_level(LED_GREEN, 0);
+    gpio_set_level(LED_BLUE,  0);
+
+    // Cleanup WASM
+    wasm_runtime_destroy_exec_env(exec_env);
+    wasm_runtime_deinstantiate(inst);
+    wasm_runtime_unload(module);
+    wasm_runtime_destroy();
+    os_free(wasm_buf);
+
+    xEventGroupSetBits(s_cycle_event_group, CYCLE_DONE_BIT);
     return NULL;
 }
 
 // ============================================================
-// APP MAIN
+// APP MAIN — executa UM ciclo e dorme
 // ============================================================
 void app_main(void) {
-    init_hardware();
-    wifi_init();
-    vTaskDelay(pdMS_TO_TICKS(3000));
-    mqtt_start();
-    vTaskDelay(pdMS_TO_TICKS(2000));
+    t_boot_start_us = esp_timer_get_time();   // <-- timestamp início do boot
 
+    rtc_ciclo++;
+    ESP_LOGI(LOG_TAG, "=== Ciclo %lu | wakeup ===", rtc_ciclo);
+
+    // Event groups
+    s_wifi_event_group = xEventGroupCreate();
+    s_mqtt_event_group = xEventGroupCreate();
+
+    init_hardware();
+
+    // WiFi — aguarda IP com timeout
+    wifi_init();
+    EventBits_t wifi_bits = xEventGroupWaitBits(
+        s_wifi_event_group, WIFI_CONNECTED_BIT,
+        false, true, pdMS_TO_TICKS(WIFI_TIMEOUT_MS));
+
+    if (!(wifi_bits & WIFI_CONNECTED_BIT)) {
+        ESP_LOGE("WIFI", "Timeout — entrando em deep sleep sem publicar.");
+        goto sleep;
+    }
+
+    // MQTT
+    if (!mqtt_start()) {
+        ESP_LOGE("MQTT", "Timeout MQTT — entrando em deep sleep sem publicar.");
+        goto sleep;
+    }
+
+    // Ciclo único de leitura + WASM + publish — dentro de pthread (requisito WAMR)
+    s_cycle_event_group = xEventGroupCreate();
     pthread_t t;
     pthread_attr_t tattr;
     pthread_attr_init(&tattr);
     pthread_attr_setstacksize(&tattr, 8192);
-    pthread_create(&t, &tattr, iwasm_main, NULL);
+    pthread_create(&t, &tattr, run_cycle_thread, NULL);
+
+    // Aguarda conclusão do ciclo (máx 60 s) antes de dormir
+    xEventGroupWaitBits(s_cycle_event_group, CYCLE_DONE_BIT,
+                        false, true, pdMS_TO_TICKS(60000));
+    pthread_join(t, NULL);
+
+sleep:
+    ESP_LOGI(LOG_TAG, "=== Ciclo %lu concluído — dormindo por %.0f min ===",
+             rtc_ciclo, DEEP_SLEEP_US / 60000000.0);
+
+    esp_sleep_enable_timer_wakeup(DEEP_SLEEP_US);
+    esp_deep_sleep_start();
+    // Não retorna daqui — próximo wakeup reinicia app_main
 }
