@@ -34,15 +34,15 @@ This repository is part of a **Scientific Initiation research project (UFABC)** 
 ```mermaid
 flowchart LR
   subgraph Edge["Edge — ESP32 (WAMR)"]
-    S[Soil sensor ADC] --> G1[guest.wasm<br/>process()]
-    G1 --> R[Relay / LEDs]
+    S["Soil sensor ADC"] --> G1["guest.wasm<br/>process()"]
+    G1 --> R["Relay / LEDs"]
   end
   subgraph Fog["Fog — Raspberry Pi"]
-    B[(Mosquitto broker)]
-    H[host_pi.py<br/>Wasmtime + CSV]
+    B[("Mosquitto broker")]
+    H["host_pi.py<br/>Wasmtime + CSV"]
   end
   subgraph Cloud["Cloud — Laptop"]
-    D[cloud_dash.py<br/>Streamlit + Wasmtime]
+    D["cloud_dash.py<br/>Streamlit + Wasmtime"]
   end
   G1 -- "ic/esp32/data" --> B
   B -- "ic/esp32/#" --> H
